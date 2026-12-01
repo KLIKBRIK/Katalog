@@ -10,7 +10,7 @@ updates on Shopee / Tokopedia, once a week, so marketplace prices match the site
 Shopee: the ~58 UNLISTED (hidden) listings stay unlisted - Prima switches them on/off herself per order. Never relist or
 delete them; the link refresh below only collects live listings, so they get no Shopee button.
 
-1. Read Google Sheet `KlikBrik_Workbook` (id 1tOwj3ar0kDT-qIenjcNpvpceLjm7aQiBOuVLZ01hXdE), range `Catalogue!A5:M700`, and save the raw values result as JSON (e.g. /tmp/cat.json).
+1. Read Google Sheet `KlikBrik_Workbook` (id 1tOwj3ar0kDT-qIenjcNpvpceLjm7aQiBOuVLZ01hXdE), range `Catalogue!A5:N700` (N = "Eksklusif" flag from Admin BB), and save the raw values result as JSON (e.g. /tmp/cat.json).
    Also read 'Campaign Guide'!A6:J700 (→ /tmp/guide.json).
 2. From the repo root: `python3 _build/build.py /tmp/cat.json --guide /tmp/guide.json` (Sunday / full update)
    or add `--keep-prices` (campaign day that is not a Sunday). `--salelist` was only for 11.11 and is no longer needed.
@@ -55,3 +55,8 @@ Segera retired, Retired & Eksklusif; campaign slides only while a campaign runs)
 #promo, #bundling, #semua, #segera-retired, #eksklusif. Searching always searches ALL sets (switches to #semua).
 Retired & Eksklusif = `_build/catalogue_overrides.json` "exclusive" (Prima's list: 76417 Gringotts Rp16.000.000 DM only (from 1 Dec 2026),
 76294, 76269, 10307, 76178, 76218, 76215, 42143, 21322 Barracuda Bay added 1 Dec 2026). An entry with its own "dm" is added even if the sheet leaves it out.
+
+Automatic Retired & Eksklusif (Prima, 1 Dec 2026): no more one-by-one. A set goes on the #eksklusif page by itself when
+its sheet status is "Retired" (Admin column H) OR it is ticked in Admin column BB "EKSKLUSIF (website)" (mirrored to
+Catalogue column N = "Eksklusif"). Works in both full and --keep-prices builds. The "exclusive" list in
+catalogue_overrides.json still works for extras (and for a set the sheet leaves out, with its own "dm").

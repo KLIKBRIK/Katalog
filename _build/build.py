@@ -6,7 +6,7 @@ published on the last weekly (Sunday) update; only today's campaign promo is add
 prints the price changes vs the published site (PRICE CHANGES / CHG lines) so the marketplaces can be updated once a week.
 <campaign_guide.json> = values of 'Campaign Guide'!A6:J700, <1111_sale_list.json> = values of '11.11 Sale List'!A5:L600.
 Only campaigns running today (Jakarta time) are put in the page.
-<catalogue_values.json> = Google Sheets values result for range Catalogue!A5:M700
+<catalogue_values.json> = Google Sheets values result for range Catalogue!A5:N700 (column N = Eksklusif flag)
 of KlikBrik_Workbook (1tOwj3ar0kDT-qIenjcNpvpceLjm7aQiBOuVLZ01hXdE), as {"values":[[...],...]}.
 Only public columns are used: set no, name, theme, where to sell, Shopee, Tokopedia,
 IG/DM price, official store price (shown as "Harga Pasaran"), status, put in catalogue, Stok KlikBrik (col M).
@@ -100,6 +100,12 @@ if os.path.exists(_ov):
         if sn in have:
             have[sn]['ex'] = 1
             if it.get('dm'): have[sn]['dm'] = it['dm']
+# Automatic Retired & Eksklusif (Prima, 1 Dec 2026): every set whose sheet status is "Retired" (Admin H) or that is ticked in
+# Admin BB "EKSKLUSIF (website)" (-> Catalogue column N = "Eksklusif") goes on that page by itself, in both modes.
+for o in out:
+    r = allrows.get(o['n'])
+    if r and not o.get('x') and ((len(r) > 9 and r[9].strip() == 'Retired') or (len(r) > 13 and r[13].strip() == 'Eksklusif')):
+        o['ex'] = 1
 # Direct links to each set's own Shopee / Tokopedia listing (_build/marketplace_links.json).
 _ml = os.path.join(B, 'marketplace_links.json')
 if os.path.exists(_ml) and not A.keep_prices:
