@@ -60,3 +60,16 @@ Automatic Retired & Eksklusif (Prima, 1 Dec 2026): no more one-by-one. A set goe
 its sheet status is "Retired" (Admin column H) OR it is ticked in Admin column BB "EKSKLUSIF (website)" (mirrored to
 Catalogue column N = "Eksklusif"). Works in both full and --keep-prices builds. The "exclusive" list in
 catalogue_overrides.json still works for extras (and for a set the sheet leaves out, with its own "dm").
+
+Pre-order page (Prima, 1 Dec 2026): tab "📦 Pre-order" / link #preorder. `_build/preorder.json` drives it:
+- "release": LEGO.com Singapore release date per set. A set released AFTER today (Jakarta) shows as Pre-order, grouped by
+  release month ("Pre-order · rilis Januari 2027") with the "ship" line for that month ("Dikirim minggu pertama Januari 2027").
+  On the release day it turns into a normal set by itself (in the page and on set pages, even without a rebuild).
+- "price": PO price for sheet sets while unreleased (same as the Instagram PO carousel). "add": PO sets not in the sheet yet
+  (WA order only, PO price). Once the sheet has the set with "Put in catalogue?" = Yes, the sheet row wins.
+- "released": sets the sheet calls "Pre-order" but LEGO.com SG already sells (backorder / available). Shown as normal sets.
+  A sheet "Pre-order" set with no date here stays Pre-order without a month - check it on LEGO.com SG and add it.
+- Released sets that are not ready stock say "Inden · siap kirim ±3–7 hari" (never "Pre-order").
+- To refresh the dates: LEGO.com SG "Coming soon" category + product pages (availabilityStatus A_PRE_ORDER_FOR_DATE = not
+  released yet; E_AVAILABLE / F_BACKORDER / G_BACKORDER / H_OUT_OF_STOCK = released). Only reachable from Prima's browser;
+  go slowly (1 request every ~1.5 s) - LEGO.com blocks the IP for a while after a burst.

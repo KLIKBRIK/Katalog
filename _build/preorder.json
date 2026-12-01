@@ -1,0 +1,280 @@
+{
+ "_note": "Pre-order page (Prima, 1 Dec 2026). Release dates from LEGO.com Singapore (checked 1 Dec 2026). A set with a release date after today (Jakarta) shows as Pre-order on #preorder, grouped by release month; the day it is released it becomes a normal set by itself. 'add' = pre-order sets that are not in the Catalogue sheet yet (website/DM price = PO price, order via WA only). 'price' = PO price for sheet sets while they are not released yet (same as the Instagram PO carousel). 'released' = sets the sheet calls 'Pre-order' but LEGO.com SG already sells (Available / backorder) - shown as normal sets. 'ship' = shipping line shown per release month.",
+ "checked": "2026-12-01",
+ "release": {
+  "67012": "2027-01-01",
+  "67006": "2027-01-01",
+  "67005": "2027-01-01",
+  "67008": "2027-01-01",
+  "67022": "2027-01-01",
+  "67023": "2027-01-01",
+  "67009": "2027-01-01",
+  "67004": "2027-01-01",
+  "75467": "2027-01-04",
+  "75482": "2027-01-01",
+  "75478": "2027-01-01",
+  "75480": "2027-01-01",
+  "75495": "2027-01-01",
+  "75466": "2027-01-01",
+  "75470": "2027-01-01",
+  "72060": "2027-01-01",
+  "72058": "2027-01-01",
+  "72057": "2027-01-01",
+  "72061": "2027-01-01",
+  "72056": "2027-01-01",
+  "72055": "2027-01-01",
+  "72054": "2027-01-01",
+  "72052": "2027-01-01",
+  "11515": "2027-01-01",
+  "11519": "2027-01-04",
+  "11516": "2027-01-01",
+  "80123": "2027-01-01",
+  "80122": "2027-01-01",
+  "40976": "2027-01-01",
+  "76487": "2027-01-01",
+  "76482": "2027-01-01",
+  "76481": "2027-01-01",
+  "40992": "2027-01-01",
+  "60528": "2027-01-01",
+  "60527": "2027-01-01",
+  "60526": "2027-01-01",
+  "60530": "2027-01-01",
+  "11392": "2027-01-01",
+  "71888": "2027-01-01",
+  "11532": "2027-01-01",
+  "11533": "2027-01-01",
+  "11534": "2027-01-01",
+  "11535": "2027-01-01",
+  "11536": "2027-01-01",
+  "11537": "2027-01-01",
+  "42709": "2027-01-01",
+  "42718": "2027-01-01",
+  "42719": "2027-01-01"
+ },
+ "price": {
+  "67012": 3859000,
+  "67006": 2229000,
+  "67005": 2229000,
+  "67008": 1339000,
+  "72060": 2229000,
+  "72058": 1339000
+ },
+ "add": {
+  "67022": {
+   "name": "Spider-Man 3 Logo: 2in1",
+   "theme": "Marvel",
+   "dm": 1189000
+  },
+  "67023": {
+   "name": "Marvel Rivals: Jeff the Land Shark",
+   "theme": "Marvel",
+   "dm": 1119000
+  },
+  "67009": {
+   "name": "Arkham Batman Batmobile",
+   "theme": "DC / Batman",
+   "dm": 689000
+  },
+  "67004": {
+   "name": "Epic Battle: Spider-Man vs. Green Goblin",
+   "theme": "Marvel",
+   "dm": 689000
+  },
+  "75467": {
+   "name": "A New Hope Movie Poster",
+   "theme": "Star Wars",
+   "dm": 6669000
+  },
+  "75482": {
+   "name": "Up-Scaled Luke Skywalker Minifigure",
+   "theme": "Star Wars",
+   "dm": 2229000
+  },
+  "75478": {
+   "name": "Rebel Y-Wing Starfighter",
+   "theme": "Star Wars",
+   "dm": 1789000
+  },
+  "75480": {
+   "name": "Duel on Bespin",
+   "theme": "Star Wars",
+   "dm": 1789000
+  },
+  "75495": {
+   "name": "Stormtrooper (Concept Art) Helmet",
+   "theme": "Star Wars",
+   "dm": 1789000
+  },
+  "75466": {
+   "name": "Darth Vader 2 in 1 Wall Art",
+   "theme": "Star Wars",
+   "dm": 1639000
+  },
+  "75470": {
+   "name": "Mustafar Duel",
+   "theme": "Star Wars",
+   "dm": 899000
+  },
+  "72057": {
+   "name": "Yoshi at Mario's House",
+   "theme": "Super Mario",
+   "dm": 899000
+  },
+  "72061": {
+   "name": "Fire Luigi vs. Koopa Troopa Battle",
+   "theme": "Super Mario",
+   "dm": 689000
+  },
+  "72056": {
+   "name": "Luigi & Bowser Jr.'s Race",
+   "theme": "Super Mario",
+   "dm": 689000
+  },
+  "72055": {
+   "name": "Mario's Beach Adventures",
+   "theme": "Super Mario",
+   "dm": 449000
+  },
+  "72054": {
+   "name": "Racing with Mario",
+   "theme": "Super Mario",
+   "dm": 349000
+  },
+  "72052": {
+   "name": "Mario's Pipe Jump",
+   "theme": "Super Mario",
+   "dm": 229000
+  },
+  "11515": {
+   "name": "Peony Bouquet",
+   "theme": "Botanicals",
+   "dm": 1339000
+  },
+  "11519": {
+   "name": "Wild Orchid",
+   "theme": "Botanicals",
+   "dm": 1339000
+  },
+  "11516": {
+   "name": "Cherry Blossom Branches",
+   "theme": "Botanicals",
+   "dm": 689000
+  },
+  "80123": {
+   "name": "Spring Festival Voyage",
+   "theme": "Seasonal",
+   "dm": 2229000
+  },
+  "80122": {
+   "name": "Auspicious Pixiu Under Fortune Tree",
+   "theme": "Seasonal",
+   "dm": 1639000
+  },
+  "40976": {
+   "name": "Prosperity Lion",
+   "theme": "Seasonal",
+   "dm": 689000
+  },
+  "76487": {
+   "name": "Hogwarts Express & Platform 9¾",
+   "theme": "Harry Potter",
+   "dm": 2229000
+  },
+  "76482": {
+   "name": "Gryffindor Common Room",
+   "theme": "Harry Potter",
+   "dm": 2079000
+  },
+  "76481": {
+   "name": "Privet Drive",
+   "theme": "Harry Potter",
+   "dm": 1339000
+  },
+  "40992": {
+   "name": "Harry, Draco and Hagrid Figures",
+   "theme": "Harry Potter",
+   "dm": 529000
+  },
+  "60528": {
+   "name": "F1 Truck with RB22, VCARB & Haas F1 Race Cars",
+   "theme": "City",
+   "dm": 2669000
+  },
+  "60527": {
+   "name": "F1 Pit Wall & Williams & Aston Martin F1 Race Cars",
+   "theme": "City",
+   "dm": 1339000
+  },
+  "60526": {
+   "name": "F1 Alpine & Cadillac Race Cars",
+   "theme": "City",
+   "dm": 449000
+  },
+  "60530": {
+   "name": "F1 Driver with Mercedes-AMG Race Car",
+   "theme": "City",
+   "dm": 309000
+  },
+  "11392": {
+   "name": "Dune: Shai-Hulud – Sandworm of Arrakis",
+   "theme": "Icons",
+   "dm": 3409000
+  },
+  "71888": {
+   "name": "Ivo's Ninja Dojo",
+   "theme": "Ninjago",
+   "dm": 6369000
+  },
+  "11532": {
+   "name": "Buttercup Flowers",
+   "theme": "Botanicals",
+   "dm": 109000
+  },
+  "11533": {
+   "name": "Malva Flowers",
+   "theme": "Botanicals",
+   "dm": 109000
+  },
+  "11534": {
+   "name": "Bluebell Flowers",
+   "theme": "Botanicals",
+   "dm": 109000
+  },
+  "11535": {
+   "name": "Sweet Pea Flowers",
+   "theme": "Botanicals",
+   "dm": 109000
+  },
+  "11536": {
+   "name": "Nasturtium Flowers",
+   "theme": "Botanicals",
+   "dm": 109000
+  },
+  "11537": {
+   "name": "Chicory Flowers",
+   "theme": "Botanicals",
+   "dm": 109000
+  }
+ },
+ "released": [
+  "10361",
+  "11379",
+  "11389",
+  "21359",
+  "21365",
+  "40478",
+  "40859",
+  "45202",
+  "76300",
+  "76330",
+  "76336",
+  "76343",
+  "76344",
+  "76352",
+  "76968",
+  "77983"
+ ],
+ "ship": {
+  "2027-01": "Dikirim minggu pertama Januari 2027"
+ }
+}

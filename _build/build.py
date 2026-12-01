@@ -106,6 +106,34 @@ for o in out:
     r = allrows.get(o['n'])
     if r and not o.get('x') and ((len(r) > 9 and r[9].strip() == 'Retired') or (len(r) > 13 and r[13].strip() == 'Eksklusif')):
         o['ex'] = 1
+# Pre-order page (Prima, 1 Dec 2026): _build/preorder.json holds LEGO.com SG release dates. A set released AFTER today
+# (Jakarta) is a real pre-order: st "Pre-order" + po = release date, PO price ("price" / "add"), shown on #preorder grouped
+# by release month. On release day it becomes a normal set by itself. Sets the sheet calls "Pre-order" but LEGO already
+# sells ("released", or a release date that has passed) are shown as normal sets. Works in both full and --keep-prices builds.
+_po = os.path.join(B, 'preorder.json')
+if os.path.exists(_po):
+    PO = json.load(open(_po)); today = d.isoformat()
+    have = {o['n']: o for o in out}
+    for sn, it in PO.get('add', {}).items():
+        if sn in have: continue
+        if sn in allrows and allrows[sn][10] == 'Yes': continue  # sheet has it now -> sheet row wins
+        o = dict(n=sn, name=it['name'], theme=it['theme'], ch='dm', shp=None, tok=None, dm=it['dm'], ref=None,
+                 st='Available', rs=0)
+        out.append(o); have[sn] = o
+    rel = PO.get('release', {}); released = set(PO.get('released', []))
+    for o in out:
+        if o.get('x'): continue
+        r = rel.get(o['n'])
+        if r and r > today:
+            o['st'] = 'Pre-order'; o['po'] = r; o['rs'] = 0
+            pr = PO.get('price', {}).get(o['n']) or PO.get('add', {}).get(o['n'], {}).get('dm')
+            if pr: o['dm'] = pr
+        else:
+            o.pop('po', None)
+            if o.get('st') == 'Pre-order' and (r or o['n'] in released): o['st'] = 'Available'
+    SHIP = PO.get('ship', {})
+else:
+    SHIP = {}
 # Direct links to each set's own Shopee / Tokopedia listing (_build/marketplace_links.json).
 _ml = os.path.join(B, 'marketplace_links.json')
 if os.path.exists(_ml) and not A.keep_prices:
@@ -138,11 +166,13 @@ t = open(os.path.join(B, 'template.html')).read()
 html = (t.replace('__PHOTOS__', json.dumps(photos))
          .replace('__DATA__', json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
          .replace('__CAMP__', json.dumps(camps, separators=(',', ':')))
+         .replace('__SHIP__', json.dumps(SHIP, ensure_ascii=False))
          .replace('__REF_LABEL__', 'Harga Pasaran').replace('__UPDATED__', updated))
 open(os.path.join(R, 'index.html'), 'w').write(html)
 for f in ['logo-white.svg', 'wordmark-orange.png']: shutil.copy(os.path.join(B, f), R)
 # One landing page per set (set/<no>/), same data as the catalogue page.
 sys.path.insert(0, B); import set_pages
+set_pages.SHIP = SHIP
 n_pages, n_specs = set_pages.build(R, out, camps, set(photos), updated)
 # New sets get a marketplace photo + Brickset specs via the "Marketplace assets" GitHub Action.
 _st = os.path.join(R, '_marketplace', 'sets.txt')

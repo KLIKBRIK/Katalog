@@ -153,6 +153,7 @@ a.name:hover{color:var(--orange-deep)}
 .s-all{background:linear-gradient(120deg,#ff6000 0%,#d9480f 100%);--hl:#1c1f24}
 .s-soon{background:linear-gradient(120deg,#3b1212 0%,#8f1d1d 60%,#ff6000 150%)}
 .s-ex{background:linear-gradient(120deg,#0f1526 0%,#2d2350 60%,#8a6d1f 140%);--hl:#f5c542}
+.s-pre{background:linear-gradient(120deg,#1c1f24 0%,#3a2a12 60%,#ff6000 150%);--hl:#ffc400}
 .s-ex .cta{background:#f5c542}
 .hs-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px}
 .hs-dots button{width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.45);transition:.25s}
@@ -172,6 +173,11 @@ a.name:hover{color:var(--orange-deep)}
 .stk.rs{background:#e6f4ec;color:#127a46}
 .stk.po{background:#f1eee9;color:#6b6f76}
 .dmnote{font-size:12px;color:var(--muted);line-height:1.3}
+.stk.pre{background:#fff3c4;color:#6b4e00}
+.pohead{grid-column:1/-1;border-radius:16px;padding:16px 20px;background:linear-gradient(120deg,#1c1f24,#3a2a12 70%,#ff6000 160%);color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.pohead h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px}
+.pohead span{font-size:14px;opacity:.9}
+.pohead b.n{font-size:13px;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px}
 @media(max-width:560px){.body{padding:10px}.price .now{font-size:18px}.name{font-size:14px}.btn{font-size:13px;padding:9px 8px}}
 .more{display:block;margin:6px auto 30px;font-weight:700;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink);background:#fff}
 .empty{text-align:center;padding:50px 0;color:var(--muted)}
@@ -209,7 +215,7 @@ footer p+p{margin-top:6px}
     <div class="hero">
       <h1>Set LEGO original, <em>harga lebih bersahabat.</em></h1>
       <p>Cari set impianmu, lihat harganya langsung, lalu pilih cara belanja yang paling bikin kamu tenang.</p>
-      <div class="pills"><span>100% original &amp; segel</span><span>Garansi uang kembali</span><span>Ready stock &amp; PO</span><span>Kirim ke seluruh Indonesia</span></div>
+      <div class="pills"><span>100% original &amp; segel</span><span>Garansi uang kembali</span><span>Ready stock &amp; pre-order set baru</span><span>Kirim ke seluruh Indonesia</span></div>
     </div>
   </div>
 </header>
@@ -227,6 +233,7 @@ footer p+p{margin-top:6px}
     <div class="tabs" id="tabs" hidden>
       <button class="tab" id="tab-promo"></button>
       <button class="tab" id="tab-all">Semua set</button>
+      <button class="tab" id="tab-pre">📦 Pre-order</button>
       <button class="tab" id="tab-ex">💎 Retired &amp; Eksklusif</button>
     </div>
     <div class="search">
@@ -258,7 +265,7 @@ footer p+p{margin-top:6px}
     <h2>Kenapa aman belanja di KlikBrik!</h2>
     <div class="tgrid">
       <div class="t"><div class="ic">✓</div><b>Original &amp; segel</b><p>Semua set baru dan masih tersegel. Kalau terbukti tidak original, uang kembali 100%.</p></div>
-      <div class="t"><div class="ic">⏱</div><b>Ready stock atau PO, harga terkunci</b><p>Ready stock sudah ada di tangan kami, pre-order ±7 hari. Harga yang kamu bayar tetap berlaku, walau harga berubah setelahnya.</p></div>
+      <div class="t"><div class="ic">⏱</div><b>Harga terkunci begitu bayar</b><p>Ready stock sudah ada di tangan kami, set lain inden ±3–7 hari. Set baru yang belum rilis bisa di-pre-order. Harga yang kamu bayar tetap berlaku, walau harga berubah setelahnya.</p></div>
       <div class="t"><div class="ic" style="font-size:13px;font-weight:700">Rp</div><b>Pembayaran resmi saja</b><p>Kami hanya menerima QRIS &amp; rekening resmi KlikBrik. Detailnya ada di highlight PEMBAYARAN di Instagram kami. Jangan transfer ke nomor lain.</p></div>
       <div class="t"><div class="ic">📦</div><b>Dikemas rapi</b><p>Dikirim via JNE / J&amp;T / SiCepat, nomor resi dikirim lewat chat.</p></div>
     </div>
@@ -270,7 +277,8 @@ footer p+p{margin-top:6px}
     <h2>Pertanyaan yang sering ditanya</h2>
     <details><summary>Kenapa harga Direct lebih murah dari Shopee / Tokopedia?</summary><p>Marketplace mengenakan biaya ke penjual. Kalau kamu order langsung lewat WhatsApp, biaya itu tidak ada, jadi selisihnya kami kembalikan ke kamu.</p></details>
     <details><summary>Apa bedanya beli via Shopee / Tokopedia?</summary><p>Kamu beli set yang sama di toko resmi kami di Shopee atau Tokopedia. Pembayaran ditahan marketplace dan baru diteruskan ke kami setelah paket kamu terima. Harganya sedikit lebih tinggi karena ada biaya marketplace.</p></details>
-    <details><summary>Berapa lama pesanan sampai?</summary><p>Set bertanda <b>Ready stock</b> sudah ada di tangan kami, jadi bisa langsung diproses setelah pembayaran. Set <b>Pre-order</b> siap dikirim sekitar 3–7 hari. Setelah dikirim, lama pengiriman 1–10 hari tergantung kota tujuan.</p></details>
+    <details><summary>Berapa lama pesanan sampai?</summary><p>Set bertanda <b>Ready stock</b> sudah ada di tangan kami, jadi bisa langsung diproses setelah pembayaran. Set lainnya (inden) siap dikirim sekitar 3–7 hari. Set <b>Pre-order</b> belum rilis dari LEGO, jadi dikirim setelah tanggal rilisnya (tertulis di setiap set). Setelah dikirim, lama pengiriman 1–10 hari tergantung kota tujuan.</p></details>
+    <details><summary>Apa itu Pre-order?</summary><p>Pre-order adalah set LEGO baru yang belum rilis. Kamu pesan dan bayar sekarang dengan harga PO, harga terkunci, dan set dikirim begitu rilis. Lihat semua set pre-order di tab <b>📦 Pre-order</b>.</p></details>
     <details><summary>Harga bisa berubah?</summary><p>Harga kami update setiap Senin &amp; Kamis. Begitu kamu bayar, harganya terkunci.</p></details>
     <details><summary>Bisa nego?</summary><p>Harga di katalog sudah harga terbaik kami, jadi tidak ada nego. Pantau promo kami di Instagram untuk diskon spesial.</p></details>
   </div>
@@ -290,9 +298,17 @@ footer p+p{margin-top:6px}
 const DATA = __DATA__;
 const PHOTOS = new Set(__PHOTOS__);
 const CAMPS = __CAMP__;
+const SHIP = __SHIP__;
 const TODAY = new Date(Date.now()+7*3600e3).toISOString().slice(0,10); // Jakarta date
 const CAMP = CAMPS.find(c => c.start <= TODAY && TODAY <= c.end) || null;
 for (let i = DATA.length-1; i >= 0; i--) if (DATA[i].x && !(CAMP && CAMP.items[DATA[i].n])) DATA.splice(i,1);
+// a pre-order set whose release date has come is a normal set (the next build updates the rest)
+DATA.forEach(d => { if (d.po && d.po <= TODAY) { delete d.po; if (d.st==="Pre-order") d.st="Available"; } });
+const BLN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const poMonth = iso => BLN[+iso.slice(5,7)-1] + " " + iso.slice(0,4);
+const poDay = iso => (+iso.slice(8,10)) + " " + BLN[+iso.slice(5,7)-1] + " " + iso.slice(0,4);
+const poShort = iso => (+iso.slice(8,10)) + " " + BLN[+iso.slice(5,7)-1].slice(0,3) + " " + iso.slice(0,4);
+const avail = d => d.rs ? "Ready stock" : d.po ? "Pre-order (rilis " + poDay(d.po) + ")" : "Inden ±3–7 hari";
 const WA = "628126032772";
 const SHOPEE = "https://id.shp.ee/LodwY7vr";
 const TOKO = "https://www.tokopedia.com/klikbrik";
@@ -332,7 +348,7 @@ const SPECIAL = [
   {k:"rs",l:"✓ Ready stock",f:d=>d.rs===1,hot:true},
   {k:"soon",l:"⏳ Segera retired",f:d=>d.st==="Retiring soon",hot:true},
   {k:"ex",l:"",f:d=>!!d.ex,hidden:true},
-  {k:"pre",l:"Segera rilis",f:d=>d.st==="Pre-order",hot:true},
+  {k:"pre",l:"📦 Pre-order",f:d=>!!d.po,hidden:true},
 ];
 const themeCounts = {}; DATA.forEach(d=>themeCounts[d.theme]=(themeCounts[d.theme]||0)+1);
 const THEMES = Object.keys(themeCounts).sort((a,b)=>themeCounts[b]-themeCounts[a]);
@@ -365,7 +381,7 @@ function applyTheme(t){ state.theme=t; state.shown=48; document.title = t ? t+" 
 function pickTheme(t){
   applyTheme(t);
   try { history.pushState(null, "", themeUrl(t)); } catch(_){}
-  if (t && (state.special==="camp" || state.special==="ex")) { go("semua", false); return; }
+  if (t && (state.special==="camp" || state.special==="ex" || state.special==="pre")) { go("semua", false); return; }
   drawChips(); render();
 }
 function shareTheme(){
@@ -388,6 +404,7 @@ function filtered(){
     low:(a,b)=>a.dmNow-b.dmNow, high:(a,b)=>b.dmNow-a.dmNow,
     save:(a,b)=>(b.cp?b.cp.dmN-b.cp.dmS:b.saving)-(a.cp?a.cp.dmN-a.cp.dmS:a.saving), num:(a,b)=>a.n.localeCompare(b.n,undefined,{numeric:true})
   }[s];
+  if (s==="rec" && state.special==="pre") return list.sort((a,b)=>a.po.localeCompare(b.po)||b.dm-a.dm);
   return list.sort(by);
 }
 
@@ -398,7 +415,7 @@ function card(d){
             : d.ex ? '<span class="tag ex">💎 Retired &amp; Eksklusif</span>'
             : d.st==="Retiring soon" ? '<span class="tag ret">Segera retired</span>'
             : d.st==="Retired" ? '<span class="tag ret">Retired</span>'
-            : d.st==="Pre-order" ? '<span class="tag pre">Segera rilis</span>' : '';
+            : d.po ? `<span class="tag pre">Pre-order · ${BLN[+d.po.slice(5,7)-1].slice(0,3)} ${d.po.slice(0,4)}</span>` : '';
   let price;
   const gd = cp && cp.gift ? byNo[cp.giftNo] : null;
   if (cp && cp.gift) {
@@ -413,10 +430,10 @@ function card(d){
   const bl = BUNDLES.filter(b=>b.main===d.n);
   if (bl.length) price += bl.map(b=>`<a class="paketlink" href="#paket" data-paket>🎁 Ada Paket Bonus: + ${esc(b.giftName)} GRATIS, ${rp(b.dm)} →</a>`).join("");
   const msg = cp && cp.gift
-    ? `Halo KlikBrik! Saya mau order PROMO ${CAMP.name} (Gratis Set):\n${d.n} ${d.name}\nHarga: ${rp(cp.dmN)} + GRATIS ${cp.gift}\n${d.rs?'Ready stock':'Pre-order'}\nApakah masih bisa?`
+    ? `Halo KlikBrik! Saya mau order PROMO ${CAMP.name} (Gratis Set):\n${d.n} ${d.name}\nHarga: ${rp(cp.dmN)} + GRATIS ${cp.gift}\n${avail(d)}\nApakah masih bisa?`
     : cp
-    ? `Halo KlikBrik! Saya mau order PROMO ${CAMP.name}:\n${d.n} ${d.name}\nHarga promo: ${rp(cp.dmS)} (normal ${rp(cp.dmN)})\n${d.rs?'Ready stock':'Pre-order'}\nApakah masih bisa?`
-    : `Halo KlikBrik! Saya mau order:\n${d.n} ${d.name}\nHarga Spesial KlikBrik: ${rp(d.dm)}\n${d.rs?'Ready stock':'Pre-order'}\nApakah masih bisa?`;
+    ? `Halo KlikBrik! Saya mau order PROMO ${CAMP.name}:\n${d.n} ${d.name}\nHarga promo: ${rp(cp.dmS)} (normal ${rp(cp.dmN)})\n${avail(d)}\nApakah masih bisa?`
+    : `Halo KlikBrik! Saya mau order:\n${d.n} ${d.name}\nHarga Spesial KlikBrik: ${rp(d.dm)}\n${avail(d)}\nApakah masih bisa?`;
   const mp = (label, url, normal, sale, direct) => normal||sale ? `<a href="${direct||url}" target="_blank" rel="noopener"${direct?'':` data-copy="${d.n}"`}><span>${label}</span><span>${sale?`<s>${rp(normal)}</s> ${rp(sale)}`:rp(normal)}</span></a>` : '';
   let shpN=d.shp, shpS=null, tokN=d.tok, tokS=null;
   if (cp && cp.mkt!=="none") { shpN=cp.shpN||d.shp; shpS=cp.shpS; if (cp.mkt==="all") { tokN=cp.tokN||d.tok; tokS=cp.tokS; } }
@@ -436,11 +453,11 @@ function card(d){
   return `<article class="card">
     <a class="pic" href="set/${d.n}/" aria-label="Lihat detail ${esc(d.name)}">${tag}${PHOTOS.has(d.n)
       ? `<img class="own" loading="lazy" src="img/${d.n}.jpg" alt="${esc(d.name)}">`
-      : `<img class="box" loading="lazy" src="https://cdn.rebrickable.com/media/sets/${d.n}-1.jpg" alt="${esc(d.name)}" onerror="this.parentNode.classList.add('nofoto');this.remove()"><img class="wm" src="wordmark-orange.png" alt=""><div class="fb"><b>${d.n}</b><span>${esc(d.theme)}</span></div>`}</a>
+      : `<img class="box" loading="lazy" src="https://cdn.rebrickable.com/media/sets/${d.n}-1.jpg" alt="${esc(d.name)}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='mp/${d.n}.jpg';this.className='own';this.parentNode.querySelectorAll('.wm').forEach(e=>e.remove());}else{this.parentNode.classList.add('nofoto');this.remove()}"><img class="wm" src="wordmark-orange.png" alt=""><div class="fb"><b>${d.n}</b><span>${esc(d.theme)}</span></div>`}</a>
     <div class="body">
       <a class="name" href="set/${d.n}/">${esc(d.name)}</a>
       <div class="setno">No. set ${d.n} · <a class="spec" href="set/${d.n}/">Lihat spesifikasi →</a></div>
-      ${d.rs?'<span class="stk rs">✓ Ready stock</span>':''}
+      ${d.rs?'<span class="stk rs">✓ Ready stock</span>':d.po?`<span class="stk pre">📦 Pre-order · rilis ${poShort(d.po)}</span>`:''}
       <div class="price">${price}</div>
       <div class="btns">
         <a class="btn wa" href="${waLink(msg)}" target="_blank" rel="noopener">Order Direct via WA</a>
@@ -484,6 +501,14 @@ function render(){
   renderPaket();
   const list=filtered();
   $("count").textContent = list.length + " set ditemukan";
+  if (state.special==="pre") {
+    // Pre-order page: one block per release month, newest release last; all PO sets shown (no "more" paging)
+    $("grid").innerHTML = POMONTHS.map(m => {
+      const g = list.filter(d=>d.po.slice(0,7)===m); if (!g.length) return "";
+      return `<div class="pohead"><h3>Pre-order · rilis ${poMonth(m+"-01")}</h3><span>${esc(SHIP[m] || "Dikirim begitu set rilis")}</span><b class="n">${g.length} set</b></div>` + g.map(card).join("");
+    }).join("");
+    $("empty").hidden = list.length>0; $("more").hidden = true; return;
+  }
   $("grid").innerHTML = list.slice(0,state.shown).map(card).join("");
   $("empty").hidden = list.length>0;
   $("more").hidden = list.length<=state.shown;
@@ -500,7 +525,7 @@ $("grid").addEventListener("click", e=>{
   const c=e.target.closest("[data-copy]");
   if(c){ const n=c.dataset.copy; try{ navigator.clipboard.writeText(n).then(()=>toast("Nomor set "+n+" disalin. Tempel di kolom cari toko kami."),()=>{}); }catch(_){} }
 });
-let qT; $("q").addEventListener("input", e=>{ clearTimeout(qT); qT=setTimeout(()=>{state.q=e.target.value;state.shown=48; if (state.q.trim() && (state.special==="camp" || state.special==="ex" || state.special==="soon")) go("semua", true); else render();},120); });
+let qT; $("q").addEventListener("input", e=>{ clearTimeout(qT); qT=setTimeout(()=>{state.q=e.target.value;state.shown=48; if (state.q.trim() && (state.special==="camp" || state.special==="ex" || state.special==="soon" || state.special==="pre")) go("semua", true); else render();},120); });
 $("sort").addEventListener("change", e=>{state.sort=e.target.value;render();});
 $("more").addEventListener("click", ()=>{state.shown+=48;render();});
 $("fab").href = waLink("Halo KlikBrik! Saya mau tanya soal set LEGO.");
@@ -512,22 +537,26 @@ if (CAMP) {
   const endTxt = CAMP.start===CAMP.end ? "hari ini saja, sampai 23.59 WIB" : "sampai " + new Date(CAMP.end+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long"}) + " 23.59 WIB";
   pb.innerHTML = `🔥 PROMO ${esc(CAMP.name)}: diskon s.d ${maxd}% untuk ${n} set${ng?` + ${ng} set dapat GRATIS set`:''}${BUNDLES.length?` + ${BUNDLES.length} Paket Bonus`:''}<small>${endTxt} · bayar selama promo = harga terkunci</small>`;
 }
-const VIEWS = ["promo","bundling","semua","segera-retired","eksklusif"];
+const VIEWS = ["promo","bundling","semua","preorder","segera-retired","eksklusif"];
+const PON = DATA.filter(d=>d.po).length;
+const POMONTHS = [...new Set(DATA.filter(d=>d.po).map(d=>d.po.slice(0,7)))].sort();
 const EXN = DATA.filter(d=>d.ex).length, SOON = DATA.filter(d=>d.st==="Retiring soon").length;
 function vhead(v){
   const el=$("vhead");
   if (v==="eksklusif") { el.style.background="linear-gradient(120deg,#0f1526,#2d2350 60%,#8a6d1f 140%)"; el.innerHTML=`<h2>💎 Koleksi Retired &amp; Eksklusif</h2><p>Set langka yang sudah tidak diproduksi LEGO atau sulit dicari, stok sangat terbatas di KlikBrik!. Kondisi baru &amp; segel. Tanya ketersediaan lewat WhatsApp.</p>`; el.hidden=false; }
+  else if (v==="preorder") { el.style.background="linear-gradient(120deg,#1c1f24,#3a2a12 65%,#ff6000 150%)"; el.innerHTML=`<h2>📦 Pre-order set baru</h2><p>${PON} set LEGO yang belum rilis. Pesan sekarang dengan harga PO, harga terkunci begitu kamu bayar, dan set dikirim begitu rilis. Tanggal rilis tertulis di setiap set.</p>`; el.hidden=false; }
   else if (v==="segera-retired") { el.style.background="linear-gradient(120deg,#3b1212,#8f1d1d 60%,#ff6000 150%)"; el.innerHTML=`<h2>⏳ Segera retired</h2><p>${SOON} set ini akan segera berhenti diproduksi LEGO. Setelah retired, harganya biasanya naik dan stok makin sulit dicari. Amankan sekarang.</p>`; el.hidden=false; }
   else el.hidden=true;
 }
 function go(v, push, scroll){
   if (!VIEWS.includes(v) || ((v==="promo"||v==="bundling") && !CAMP)) v="semua";
-  state.special = (v==="promo"||v==="bundling") ? "camp" : v==="eksklusif" ? "ex" : v==="segera-retired" ? "soon" : null;
+  if (v==="preorder" && !PON) v="semua";
+  state.special = (v==="promo"||v==="bundling") ? "camp" : v==="eksklusif" ? "ex" : v==="segera-retired" ? "soon" : v==="preorder" ? "pre" : null;
   if (state.special!=="camp") state.gift=false;
   if (state.special) { if (state.theme) applyTheme(null); state.q=""; $("q").value=""; }
   state.shown=48;
-  const tab = state.special==="camp" ? "tab-promo" : state.special==="ex" ? "tab-ex" : "tab-all";
-  ["tab-promo","tab-all","tab-ex"].forEach(id=>$(id).setAttribute("aria-selected", id===tab?"true":"false"));
+  const tab = state.special==="camp" ? "tab-promo" : state.special==="ex" ? "tab-ex" : state.special==="pre" ? "tab-pre" : "tab-all";
+  ["tab-promo","tab-all","tab-pre","tab-ex"].forEach(id=>$(id).setAttribute("aria-selected", id===tab?"true":"false"));
   if (push) { try { history.replaceState(null, "", location.pathname + (state.theme?location.search:"") + "#" + v); } catch(_){} }
   vhead(v); drawChips(); render();
   if (scroll) requestAnimationFrame(()=>{ const t = v==="bundling" ? $("paket") : document.querySelector(".controls"); if (t && !t.hidden) t.scrollIntoView({behavior:"smooth"}); });
@@ -537,6 +566,8 @@ $("tabs").hidden = false;
 if (CAMP) { $("tab-promo").textContent = "🔥 " + CAMP.name + " (" + DATA.filter(d=>d.cp).length + ")"; $("tab-promo").onclick = () => go("promo", true); }
 else $("tab-promo").hidden = true;
 $("tab-all").onclick = () => go("semua", true);
+$("tab-pre").textContent = "📦 Pre-order (" + PON + ")"; $("tab-pre").onclick = () => go("preorder", true);
+if (!PON) $("tab-pre").hidden = true;
 $("tab-ex").textContent = "💎 Retired & Eksklusif"; $("tab-ex").onclick = () => go("eksklusif", true);
 if (!EXN) $("tab-ex").hidden = true;
 if (CAMP) {
@@ -557,6 +588,11 @@ function slides(){
       const b = BUNDLES[0] || {main:"",gift:""};
       S.push(`<a class="slide s-bundle" href="#bundling"><div><span class="kick">🎁 Bundling ${esc(CAMP.name)}</span><h3>Beli 1 set,<br>bawa pulang <em>2!</em></h3><p>${nB} bundling: ${BUNDLES.length} Paket Bonus dengan harga paket + ${nGS} set besar dapat GRATIS set kecil. Stok bonus terbatas.</p><span class="cta">Lihat semua bundling →</span></div><div class="imgs"><span class="badge">GRATIS</span>${b.main?simg(b.main)+'<span class="pl">+</span>'+simg(b.gift):''}</div></a>`);
     }
+  }
+  if (PON) {
+    const big = DATA.filter(d=>d.po).sort((a,b)=>b.dm-a.dm).slice(0,3).map(d=>d.n);
+    const m0 = POMONTHS[0];
+    S.push(`<a class="slide s-pre" href="#preorder"><div><span class="kick">📦 Pre-order · rilis ${poMonth(m0+"-01")}</span><h3>${PON} set baru,<br><em>pesan sebelum rilis</em></h3><p>Harga PO terkunci begitu kamu bayar. ${esc(SHIP[m0] || "Dikirim begitu set rilis")}.</p><span class="cta">Lihat semua pre-order →</span></div><div class="imgs">${big.map(simg).join("")}</div></a>`);
   }
   const pop = ["10294","76269","10356"].filter(n=>byNo[n]);
   S.push(`<a class="slide s-all" href="#semua"><div><span class="kick">Katalog lengkap</span><h3>${DATA.length}+ set LEGO original,<br><em>harga bersahabat</em></h3><p>Star Wars, Icons, Technic, Harry Potter, Marvel dan banyak lagi. Cari set impianmu, order lewat WhatsApp, Shopee atau Tokopedia.</p><span class="cta">Jelajahi katalog →</span></div><div class="imgs">${pop.map(simg).join("")}</div></a>`);

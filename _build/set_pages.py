@@ -45,6 +45,7 @@ h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
 .stk{display:inline-block;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;margin-top:12px}
 .stk.rs{background:#e6f4ec;color:var(--green)}
 .stk.po{background:#f1eee9;color:var(--muted)}
+.stk.pre{background:#fff3c4;color:#6b4e00}
 .pricebox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:16px}
 .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lbl.promo{color:var(--pink)}
@@ -137,13 +138,26 @@ def fmt_date(iso):
     return f"{int(d)} {BULAN[int(m) - 1]} {y}"
 
 
+SHIP = {}  # release month -> shipping line, set by build.py from _build/preorder.json
+
+
+def avail(d):
+    if d.get('rs'): return 'Ready stock'
+    if d.get('po'): return f"Pre-order (rilis {fmt_date(d['po'])})"
+    return 'Inden ±3–7 hari'
+
+
+def ship_line(d):
+    return SHIP.get(d['po'][:7], 'Dikirim begitu set rilis')
+
+
 def buttons(d, cp, camp):
     if cp and cp.get('gift'):
-        msg = f"Halo KlikBrik! Saya mau order PROMO {camp['name']} (Gratis Set):\n{d['n']} {d['name']}\nHarga: {rp(cp['dmN'])} + GRATIS {cp['gift']}\n{'Ready stock' if d.get('rs') else 'Pre-order'}\nApakah masih bisa?"
+        msg = f"Halo KlikBrik! Saya mau order PROMO {camp['name']} (Gratis Set):\n{d['n']} {d['name']}\nHarga: {rp(cp['dmN'])} + GRATIS {cp['gift']}\n{avail(d)}\nApakah masih bisa?"
     elif cp:
-        msg = f"Halo KlikBrik! Saya mau order PROMO {camp['name']}:\n{d['n']} {d['name']}\nHarga promo: {rp(cp['dmS'])} (normal {rp(cp['dmN'])})\n{'Ready stock' if d.get('rs') else 'Pre-order'}\nApakah masih bisa?"
+        msg = f"Halo KlikBrik! Saya mau order PROMO {camp['name']}:\n{d['n']} {d['name']}\nHarga promo: {rp(cp['dmS'])} (normal {rp(cp['dmN'])})\n{avail(d)}\nApakah masih bisa?"
     else:
-        msg = f"Halo KlikBrik! Saya mau order:\n{d['n']} {d['name']}\nHarga Spesial KlikBrik: {rp(d['dm'])}\n{'Ready stock' if d.get('rs') else 'Pre-order'}\nApakah masih bisa?"
+        msg = f"Halo KlikBrik! Saya mau order:\n{d['n']} {d['name']}\nHarga Spesial KlikBrik: {rp(d['dm'])}\n{avail(d)}\nApakah masih bisa?"
     out = [f'<a class="btn wa" href="{E(wa(msg))}" target="_blank" rel="noopener">Order Direct via WhatsApp</a>']
     shpN, shpS, tokN, tokS = d.get('shp'), None, d.get('tok'), None
     if cp and cp.get('mkt') != 'none':
@@ -177,8 +191,12 @@ def spec_rows(d, sp):
     if sp.get('weight_g'):
         rows.append(("Berat (perkiraan)", f"{int(float(sp['weight_g'])) / 1000:.2f}".replace('.', ',') + " kg"))
     st = d.get('st', '')
-    rows.append(("Status set", {"Retiring soon": "Segera retired", "Retired": "Retired", "Pre-order": "Segera rilis"}.get(st, "Tersedia")))
-    rows.append(("Ketersediaan", "Ready stock — sudah ada di tangan kami" if d.get('rs') else "Pre-order — siap dikirim sekitar 3–7 hari"))
+    if d.get('po'):
+        rows.append(("Status set", f"Pre-order · rilis {fmt_date(d['po'])}"))
+        rows.append(("Ketersediaan", f"Pre-order — {ship_line(d)}"))
+    else:
+        rows.append(("Status set", {"Retiring soon": "Segera retired", "Retired": "Retired"}.get(st, "Tersedia")))
+        rows.append(("Ketersediaan", "Ready stock — sudah ada di tangan kami" if d.get('rs') else "Inden — siap dikirim sekitar 3–7 hari"))
     rows.append(("Kondisi", "100% original LEGO®, baru & segel"))
     return ''.join(f'<tr><th>{E(k)}</th><td>{E(v)}</td></tr>' for k, v in rows)
 
@@ -192,8 +210,10 @@ def page(d, all_sets, camp, photos, mp, specs, updated):
     elif cp: tags.append(f'<span class="tag promo" data-promo>{E(camp["name"])} −{E(cp["disc"])}</span>')
     if st == 'Retiring soon': tags.append('<span class="tag ret">Segera retired</span>')
     elif st == 'Retired': tags.append('<span class="tag ret">Retired</span>')
-    elif st == 'Pre-order': tags.append('<span class="tag pre">Segera rilis</span>')
-    stock = '<span class="stk rs">✓ Ready stock</span>' if d.get('rs') else '<span class="stk po">Pre-order · siap kirim ±3–7 hari</span>'
+    elif d.get('po'): tags.append(f'<span class="tag pre" data-po="{d["po"]}">Pre-order · rilis {fmt_date(d["po"])}</span>')
+    if d.get('rs'): stock = '<span class="stk rs">✓ Ready stock</span>'
+    elif d.get('po'): stock = f'<span class="stk pre" data-po="{d["po"]}">📦 Pre-order · {E(ship_line(d))}</span>'
+    else: stock = '<span class="stk po">Inden · siap kirim ±3–7 hari</span>'
     sp = specs.get(n, {})
     pcs = (", " + f"{int(sp['pieces']):,}".replace(",", ".") + " keping") if sp.get('pieces') else ""
     desc = f"LEGO {theme} {n} {name}{pcs}. Original & segel, harga spesial {rp(d['dm'])} di KlikBrik!. Order via WhatsApp, Shopee atau Tokopedia."
@@ -205,7 +225,7 @@ def page(d, all_sets, camp, photos, mp, specs, updated):
     ld = {"@context": "https://schema.org", "@type": "Product", "name": f"LEGO {theme} {n} {name}", "sku": n, "mpn": n,
           "brand": {"@type": "Brand", "name": "LEGO"}, "image": og_image(d, photos, mp), "description": desc,
           "offers": {"@type": "Offer", "priceCurrency": "IDR", "price": d['dm'], "url": SITE + f"set/{n}/",
-                     "availability": "https://schema.org/InStock" if d.get('rs') else "https://schema.org/PreOrder",
+                     "availability": "https://schema.org/PreOrder" if d.get('po') else "https://schema.org/InStock",
                      "itemCondition": "https://schema.org/NewCondition"}}
     return f"""<!DOCTYPE html>
 <html lang="id">
@@ -251,6 +271,7 @@ def page(d, all_sets, camp, photos, mp, specs, updated):
 </main>
 <footer><div class="wrap"><p>Harga per {E(updated)}. Harga dapat berubah sewaktu-waktu; harga final dikonfirmasi lewat chat.</p><p>LEGO® adalah merek dagang dari LEGO Group. KlikBrik! adalah toko independen dan tidak berafiliasi dengan LEGO Group.</p></div></footer>
 <script>
+(function(){{var t=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);document.querySelectorAll('[data-po]').forEach(function(e){{if(t<e.getAttribute('data-po'))return;if(e.classList.contains('stk')){{e.className='stk po';e.textContent='Inden · siap kirim ±3–7 hari';}}else e.remove();}});}})();
 (function(){{var b=document.querySelector('[data-promo-end]');if(!b)return;var t=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
 if(t>b.getAttribute('data-promo-end')){{b.querySelector('.p-promo').hidden=true;b.querySelector('.p-normal').hidden=false;var g=document.querySelector('[data-promo]');if(g)g.remove();}}}})();
 </script>

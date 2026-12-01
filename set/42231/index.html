@@ -46,6 +46,7 @@ h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
 .stk{display:inline-block;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;margin-top:12px}
 .stk.rs{background:#e6f4ec;color:var(--green)}
 .stk.po{background:#f1eee9;color:var(--muted)}
+.stk.pre{background:#fff3c4;color:#6b4e00}
 .pricebox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:16px}
 .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lbl.promo{color:var(--pink)}
@@ -105,6 +106,7 @@ footer p+p{margin-top:6px}</style>
 </main>
 <footer><div class="wrap"><p>Harga per 1 Desember 2026. Harga dapat berubah sewaktu-waktu; harga final dikonfirmasi lewat chat.</p><p>LEGO® adalah merek dagang dari LEGO Group. KlikBrik! adalah toko independen dan tidak berafiliasi dengan LEGO Group.</p></div></footer>
 <script>
+(function(){var t=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);document.querySelectorAll('[data-po]').forEach(function(e){if(t<e.getAttribute('data-po'))return;if(e.classList.contains('stk')){e.className='stk po';e.textContent='Inden · siap kirim ±3–7 hari';}else e.remove();});})();
 (function(){var b=document.querySelector('[data-promo-end]');if(!b)return;var t=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
 if(t>b.getAttribute('data-promo-end')){b.querySelector('.p-promo').hidden=true;b.querySelector('.p-normal').hidden=false;var g=document.querySelector('[data-promo]');if(g)g.remove();}})();
 </script>
