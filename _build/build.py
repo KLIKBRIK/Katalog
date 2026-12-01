@@ -53,6 +53,18 @@ if A.keep_prices:
     if not pub or len(pub) < 100: sys.exit("ABORT: --keep-prices but the published page could not be read, site NOT changed")
     out = [dict(o) for o in pub if not o.get('x')]  # frozen weekly data (promo-only sets of old campaigns dropped)
     updated = A.date or pub_date or updated
+# (Runs BEFORE the campaign step, so these sets are never flagged as promo-only 'x' and dropped after the campaign - fix 1 Dec 2026.)
+# Sets Prima asked to keep on the site even when the sheet leaves them out (_build/catalogue_overrides.json).
+_ov = os.path.join(B, 'catalogue_overrides.json')
+if os.path.exists(_ov) and not A.keep_prices:
+    have = {o['n'] for o in out}
+    for sn, it in json.load(open(_ov)).get('include', {}).items():
+        if sn in have or sn not in allrows: continue
+        r = allrows[sn]; th = r[2].strip()
+        out.append(dict(n=sn, name=r[1].strip(), theme='Ideas' if th.lower()=='ideas' else th, ch=it.get('ch', 'all'),
+                        shp=it.get('shp'), tok=it.get('tok'), dm=it['dm'], ref=n(r[7]), st=it.get('st', r[9].strip()),
+                        rs=1 if r[12].strip()=='Ready stock' else 0))
+        have.add(sn)
 camps = []
 if A.guide:
     sys.path.insert(0, B); import campaigns
@@ -66,17 +78,6 @@ if A.guide:
                             ch='dm' if it['mkt']=='none' else 'all', shp=it.get('shpN'), tok=it.get('tokN'),
                             dm=it['dmN'], ref=n(r[7]), st=r[9].strip(), rs=1 if r[12].strip()=='Ready stock' else 0, x=1))
             have.add(sn)
-# Sets Prima asked to keep on the site even when the sheet leaves them out (_build/catalogue_overrides.json).
-_ov = os.path.join(B, 'catalogue_overrides.json')
-if os.path.exists(_ov) and not A.keep_prices:
-    have = {o['n'] for o in out}
-    for sn, it in json.load(open(_ov)).get('include', {}).items():
-        if sn in have or sn not in allrows: continue
-        r = allrows[sn]; th = r[2].strip()
-        out.append(dict(n=sn, name=r[1].strip(), theme='Ideas' if th.lower()=='ideas' else th, ch=it.get('ch', 'all'),
-                        shp=it.get('shp'), tok=it.get('tok'), dm=it['dm'], ref=n(r[7]), st=it.get('st', r[9].strip()),
-                        rs=1 if r[12].strip()=='Ready stock' else 0))
-        have.add(sn)
 # Fixed DM / website prices Prima set herself ("price" in catalogue_overrides.json), applied on every build until removed.
 if os.path.exists(_ov):
     for sn, it in json.load(open(_ov)).get('price', {}).items():

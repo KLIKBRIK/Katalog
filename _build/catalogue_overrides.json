@@ -520,10 +520,10 @@
  "exclusive": {
   "_note": "Retired & Eksklusif page (Prima, 27 Nov 2026). Listed sets get the 'ex' flag; an entry with dm/ch/st is added to the site even if the sheet leaves it out.",
   "76417": {
-   "dm": 18500000,
+   "dm": 16000000,
    "ch": "dm",
    "st": "Retired",
-   "note": "Gringotts Collectors' Edition, Prima holds stock, price Rp18.500.000 (27 Nov 2026)"
+   "note": "Gringotts Collectors' Edition, Prima holds stock, price Rp16.000.000 (1 Dec 2026; was Rp18.500.000 from 27 Nov)"
   },
   "76294": {},
   "76269": {},
