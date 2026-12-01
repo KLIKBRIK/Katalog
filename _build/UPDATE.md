@@ -53,5 +53,5 @@ bundle box on the main set's page - all only while the campaign runs.
 Hero slider + views (Prima, 27 Nov 2026): a 5-slide banner under the header (Black Friday sale, Bundling, whole catalogue,
 Segera retired, Retired & Eksklusif; campaign slides only while a campaign runs). Each slide opens a view with its own link:
 #promo, #bundling, #semua, #segera-retired, #eksklusif. Searching always searches ALL sets (switches to #semua).
-Retired & Eksklusif = `_build/catalogue_overrides.json` "exclusive" (Prima's list: 76417 Gringotts Rp18.500.000 DM only,
-76294, 76269, 10307, 76178, 76218, 76215, 42143). An entry with its own "dm" is added even if the sheet leaves it out.
+Retired & Eksklusif = `_build/catalogue_overrides.json` "exclusive" (Prima's list: 76417 Gringotts Rp16.000.000 DM only (from 1 Dec 2026),
+76294, 76269, 10307, 76178, 76218, 76215, 42143, 21322 Barracuda Bay added 1 Dec 2026). An entry with its own "dm" is added even if the sheet leaves it out.
