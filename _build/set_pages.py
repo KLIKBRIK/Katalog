@@ -50,7 +50,7 @@ h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
 .tp figure{margin:0;background:#fffaf0;border-radius:6px;padding:8px 8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .tp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block}
 .tp figcaption{font-size:13.5px;font-weight:700;margin:8px 2px 0}
-.rq{margin:0 0 10px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}.rq span{color:#f5a400;letter-spacing:2px}.rq p{margin:6px 0;font-size:15px}.rq cite{font-style:normal;font-size:13px;color:#6b6f76}
+.rq{margin:0 0 10px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}.rq span{color:#f5a400;letter-spacing:2px}.rq p{margin:6px 0;font-size:15px}.rq p.tr{font-size:13.5px;color:#6b6f76;font-style:italic;border-top:1px solid #eee;padding-top:6px}.rq cite{font-style:normal;font-size:13px;color:#6b6f76}
 .tp-g{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline}
 .pricebox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:16px}
 .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
@@ -232,7 +232,7 @@ def page(d, all_sets, camp, photos, mp, specs, updated):
     rl = [r for r in TESTI.get('reviews', []) if n in r.get('sets', [])]
     testi_html = ''
     if rl:
-        testi_html += '<section><h2>Kata pembeli set ini</h2>' + ''.join(f'<blockquote class="rq"><span>★★★★★</span><p>“{E(r["text"])}”</p><cite>{E(r["name"])} · ulasan Google</cite></blockquote>' for r in rl) + '</section>'
+        testi_html += '<section><h2>Kata pembeli set ini</h2>' + ''.join(f'<blockquote class="rq"><span>★★★★★</span><p>“{E(r["text"])}”</p>{('<p class="tr">Terjemahan: ' + E(r['tr']) + '</p>') if r.get('tr') else ''}<cite>{E(r["name"])} · ulasan Google</cite></blockquote>' for r in rl) + '</section>'
     if tl:
         figs = ''.join(f'<figure><img loading="lazy" src="../../img/testi/{t["img"]}.jpg" alt="{E(t["title"])}"><figcaption>{E(t["title"])}</figcaption></figure>' for t in tl)
         g = f'<a class="tp-g" href="{E(TESTI["google"])}" target="_blank" rel="noopener">★ Lihat ulasan kami di Google</a>' if TESTI.get('google') else ''

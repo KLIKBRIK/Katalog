@@ -193,6 +193,7 @@ a.name:hover{color:var(--orange-deep)}
 .rv blockquote{margin:0;background:#2a2e35;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .rv .st{color:#ffc400;letter-spacing:2px;font-size:15px}
 .rv p{font-size:15px;line-height:1.45}
+.rv p.tr{font-size:13.5px;opacity:.75;font-style:italic;border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
 .rv cite{font-style:normal;font-size:13px;opacity:.75;margin-top:auto}
 .rvhead{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:700}
 .rvhead .big{font-size:26px;color:#ffc400;font-family:'Bricolage Grotesque',system-ui,sans-serif}
@@ -658,7 +659,7 @@ if (TESTI.items.length) {
   $("testi").hidden = false;
 }
 if (TESTI.reviews && TESTI.reviews.length) {
-  const rv = `<div class="rvhead"><span class="big">★ ${esc(TESTI.rating)}</span><span>dari ${TESTI.count} ulasan Google</span></div><div class="rv">${TESTI.reviews.map(r=>`<blockquote><span class="st">★★★★★</span><p>“${esc(r.text)}”</p><cite>${esc(r.name)} · ulasan Google</cite></blockquote>`).join("")}</div>`;
+  const rv = `<div class="rvhead"><span class="big">★ ${esc(TESTI.rating)}</span><span>dari ${TESTI.count} ulasan Google</span></div><div class="rv">${TESTI.reviews.map(r=>`<blockquote><span class="st">★★★★★</span><p>“${esc(r.text)}”</p>${r.tr?`<p class="tr">Terjemahan: ${esc(r.tr)}</p>`:""}<cite>${esc(r.name)} · ulasan Google</cite></blockquote>`).join("")}</div>`;
   const tc = document.querySelector("#testiw .tcta");
   if (tc) tc.insertAdjacentHTML("beforebegin", rv); else { $("testiw").innerHTML = `<h2>Kata mereka</h2>` + rv; $("testi").hidden = false; }
   const pills = document.querySelector(".hero .pills");
