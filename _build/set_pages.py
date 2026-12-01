@@ -46,6 +46,11 @@ h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
 .stk.rs{background:#e6f4ec;color:var(--green)}
 .stk.po{background:#f1eee9;color:var(--muted)}
 .stk.pre{background:#fff3c4;color:#6b4e00}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.tp figure{margin:0;background:#fffaf0;border-radius:6px;padding:8px 8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.tp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block}
+.tp figcaption{font-size:13.5px;font-weight:700;margin:8px 2px 0}
+.tp-g{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline}
 .pricebox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:16px}
 .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lbl.promo{color:var(--pink)}
@@ -138,6 +143,7 @@ def fmt_date(iso):
     return f"{int(d)} {BULAN[int(m) - 1]} {y}"
 
 
+TESTI = {'items': []}  # set by build.py from _build/testimoni.json
 SHIP = {}  # release month -> shipping line, set by build.py from _build/preorder.json
 
 
@@ -221,6 +227,12 @@ def page(d, all_sets, camp, photos, mp, specs, updated):
     same = [o for o in all_sets if o['theme'] == theme and o['n'] != n and not o.get('x')]
     same.sort(key=lambda o: abs(o['dm'] - d['dm']))
     rel = ''.join(f'<a href="../{o["n"]}/"><b>{E(o["name"])}</b><span>No. set {o["n"]}</span><i>{rp(o["dm"])}</i></a>' for o in same[:8])
+    tl = [t for t in TESTI.get('items', []) if n in t['sets']]
+    testi_html = ''
+    if tl:
+        figs = ''.join(f'<figure><img loading="lazy" src="../../img/testi/{t["img"]}.jpg" alt="{E(t["title"])}"><figcaption>{E(t["title"])}</figcaption></figure>' for t in tl)
+        g = f'<a class="tp-g" href="{E(TESTI["google"])}" target="_blank" rel="noopener">★ Lihat ulasan kami di Google</a>' if TESTI.get('google') else ''
+        testi_html = f'<section><h2>Sudah dibawa pulang pembeli KlikBrik! 🏠</h2><div class="tp">{figs}</div>{g}</section>'
     rel_html = f'<section><h2>Set {E(theme)} lainnya</h2><div class="rel">{rel}</div></section>' if rel else ''
     ld = {"@context": "https://schema.org", "@type": "Product", "name": f"LEGO {theme} {n} {name}", "sku": n, "mpn": n,
           "brand": {"@type": "Brand", "name": "LEGO"}, "image": og_image(d, photos, mp), "description": desc,
@@ -261,6 +273,7 @@ def page(d, all_sets, camp, photos, mp, specs, updated):
       {buttons(d, cp, camp)}
     </div>
   </div>
+  {testi_html}
   <section><h2>Spesifikasi</h2><table class="spec">{spec_rows(d, sp)}</table></section>
   <section><h2>Kenapa beli di KlikBrik!</h2><div class="trust">
     <div class="t"><b>100% original & segel</b><p>Semua set LEGO® baru, kotak masih tersegel.</p></div>

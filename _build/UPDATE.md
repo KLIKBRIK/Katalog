@@ -73,3 +73,7 @@ Pre-order page (Prima, 1 Dec 2026): tab "📦 Pre-order" / link #preorder. `_bui
 - To refresh the dates: LEGO.com SG "Coming soon" category + product pages (availabilityStatus A_PRE_ORDER_FOR_DATE = not
   released yet; E_AVAILABLE / F_BACKORDER / G_BACKORDER / H_OUT_OF_STOCK = released). Only reachable from Prima's browser;
   go slowly (1 request every ~1.5 s) - LEGO.com blocks the IP for a while after a burst.
+
+Testimoni (Prima, 1 Dec 2026): `_build/testimoni.json` + photos in img/testi/<name>.jpg (720x900, 4:5). Homepage section
+"Sudah pindah rumah" (above "Kenapa aman belanja") + "Sudah dibawa pulang pembeli KlikBrik!" on the set pages of each
+entry's "sets". "google" = Prima's Google review link (button). Only real buyers whose photos Prima has posted.

@@ -174,6 +174,22 @@ a.name:hover{color:var(--orange-deep)}
 .stk.po{background:#f1eee9;color:#6b6f76}
 .dmnote{font-size:12px;color:var(--muted);line-height:1.3}
 .stk.pre{background:#fff3c4;color:#6b4e00}
+.testi{background:var(--ink);color:#fff;padding:34px 0 38px}
+.testi h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:28px;margin-bottom:4px}
+.testi .sub{opacity:.85;font-size:15px;margin-bottom:18px}
+.trow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.tcard{scroll-snap-align:start;background:#fffaf0;color:var(--ink);border-radius:6px;padding:10px 10px 14px;box-shadow:0 10px 28px rgba(0,0,0,.35);position:relative}
+.tcard:nth-child(odd){transform:rotate(-1.2deg)}.tcard:nth-child(even){transform:rotate(1deg)}
+.tcard img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:3px}
+.tcard .ori{position:absolute;top:-8px;right:-8px;background:#1d9b54;color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px;transform:rotate(8deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.tcard b{display:block;font-size:15px;line-height:1.25;margin:10px 2px 6px}
+.tcard .ts{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px}
+.tcard .ts a{font-size:12px;font-weight:700;background:var(--orange,#ff6000);color:#fff;padding:4px 9px;border-radius:999px;text-decoration:none}
+.tcard .ty{font-size:12.5px;color:#6b6f76;margin:8px 2px 0}
+.tcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tcta a{display:inline-block;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none}
+.tcta .g{background:#fff;color:var(--ink)}.tcta .s{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+@media(max-width:560px){.trow{grid-auto-columns:72%}.testi h2{font-size:23px}}
 .pohead{grid-column:1/-1;border-radius:16px;padding:16px 20px;background:linear-gradient(120deg,#1c1f24,#3a2a12 70%,#ff6000 160%);color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .pohead h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px}
 .pohead span{font-size:14px;opacity:.9}
@@ -260,6 +276,8 @@ footer p+p{margin-top:6px}
   <button class="more" id="more" hidden>Tampilkan lebih banyak</button>
 </main>
 
+<section class="testi" id="testi" hidden><div class="wrap" id="testiw"></div></section>
+
 <section class="trust">
   <div class="wrap">
     <h2>Kenapa aman belanja di KlikBrik!</h2>
@@ -299,6 +317,7 @@ const DATA = [{"n":"10294","name":"Titanic","theme":"Icons","ch":"all","shp":169
 const PHOTOS = new Set(["10294", "10350", "10357", "10358", "11371", "11381", "11389", "21060", "21061", "21064", "21351", "21359", "21368", "21373", "42177", "42231", "43268", "43300", "72046", "72050", "75640", "76339", "77082"]);
 const CAMPS = [];
 const SHIP = {"2027-01": "Dikirim minggu pertama Januari 2027"};
+const TESTI = {"google": "https://share.google/MYuDJLGzk8ExhV4K7", "items": [{"img": "atat-avengers", "title": "AT-AT + Avengers Tower langsung diborong!", "sets": ["76269"]}, {"img": "xmansion-1", "title": "X-Mansion-nya udah pindah rumah!", "sets": ["76294"]}, {"img": "xmansion-2", "title": "Satu lagi X-Mansion udah pindah rumah!", "sets": ["76294"]}, {"img": "arkham", "title": "Penghuni baru Arkham udah pindah rumah!", "sets": ["76300"]}]};
 const TODAY = new Date(Date.now()+7*3600e3).toISOString().slice(0,10); // Jakarta date
 const CAMP = CAMPS.find(c => c.start <= TODAY && TODAY <= c.end) || null;
 for (let i = DATA.length-1; i >= 0; i--) if (DATA[i].x && !(CAMP && CAMP.items[DATA[i].n])) DATA.splice(i,1);
@@ -624,6 +643,13 @@ function slides(){
   window.addEventListener("resize", ()=>tr.scrollTo({left:i*tr.clientWidth}));
   tr.addEventListener("click", e=>{ const a=e.target.closest("a.slide"); if(!a) return; e.preventDefault(); go(a.getAttribute("href").slice(1), true, true); });
 })();
+// --- testimoni (real buyers, _build/testimoni.json)
+if (TESTI.items.length) {
+  const cards = TESTI.items.map(t => `<figure class="tcard"><span class="ori">Ori &amp; segel ✓</span><img loading="lazy" src="img/testi/${t.img}.jpg" alt="${esc(t.title)}"><b>${esc(t.title)}</b><div class="ts">${t.sets.filter(n=>byNo[n]).map(n=>`<a href="set/${n}/">${esc(byNo[n].name)} →</a>`).join("")}</div><div class="ty">Makasih udah percaya KlikBrik! 🧡</div></figure>`).join("");
+  $("testiw").innerHTML = `<h2>Sudah pindah rumah 🏠</h2><p class="sub">Set dari KlikBrik! yang sudah sampai di tangan pembeli. Original, segel, dikemas rapi.</p><div class="trow">${cards}</div>
+    <div class="tcta">${TESTI.google?`<a class="g" href="${TESTI.google}" target="_blank" rel="noopener">★ Lihat ulasan kami di Google</a>`:''}<a class="s" href="${waLink("Halo KlikBrik! Aku mau kirim foto set yang aku beli 😊")}" target="_blank" rel="noopener">Sudah belanja? Kirim foto set kamu</a></div>`;
+  $("testi").hidden = false;
+}
 // --- initial view
 window.addEventListener("hashchange", () => go(location.hash.slice(1), false, true));
 {

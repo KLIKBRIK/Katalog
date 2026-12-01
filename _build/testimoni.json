@@ -1,0 +1,10 @@
+{
+ "_note": "Testimoni (Prima, 1 Dec 2026): real buyer photos (img/testi/), shown on the homepage ('Sudah pindah rumah') and on the set pages of the sets in 'sets'. Only real buyers, photos Prima posted with their OK. Add a new one: put a 720x900 JPG in img/testi/ and add an entry (newest first).",
+ "google": "https://share.google/MYuDJLGzk8ExhV4K7",
+ "items": [
+  {"img": "atat-avengers", "title": "AT-AT + Avengers Tower langsung diborong!", "sets": ["76269"]},
+  {"img": "xmansion-1", "title": "X-Mansion-nya udah pindah rumah!", "sets": ["76294"]},
+  {"img": "xmansion-2", "title": "Satu lagi X-Mansion udah pindah rumah!", "sets": ["76294"]},
+  {"img": "arkham", "title": "Penghuni baru Arkham udah pindah rumah!", "sets": ["76300"]}
+ ]
+}

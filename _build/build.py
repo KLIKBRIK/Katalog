@@ -161,18 +161,23 @@ if pub and not A.keep_prices:
     gone = sorted(set(old) - {o['n'] for o in out})
     for sn in gone: print(f"CHG {sn} {old[sn]['name']}: REMOVED from site")
     print(f"PRICE CHANGES vs last published: {sets} sets changed (DM {cnt['dm']}, Shopee {cnt['shp']}, Tokopedia {cnt['tok']}), {len(gone)} removed")
+# Testimoni (Prima, 1 Dec 2026): _build/testimoni.json -> homepage section + matching set pages.
+_ts = os.path.join(B, 'testimoni.json')
+TESTI = json.load(open(_ts)) if os.path.exists(_ts) else {'items': []}
+TESTI = {'google': TESTI.get('google'), 'items': [it for it in TESTI.get('items', []) if os.path.exists(os.path.join(R, 'img', 'testi', it['img'] + '.jpg'))]}
 photos = sorted(f[:-4] for f in os.listdir(os.path.join(R, 'img')) if f.endswith('.jpg'))
 t = open(os.path.join(B, 'template.html')).read()
 html = (t.replace('__PHOTOS__', json.dumps(photos))
          .replace('__DATA__', json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
          .replace('__CAMP__', json.dumps(camps, separators=(',', ':')))
          .replace('__SHIP__', json.dumps(SHIP, ensure_ascii=False))
+         .replace('__TESTI__', json.dumps(TESTI, ensure_ascii=False))
          .replace('__REF_LABEL__', 'Harga Pasaran').replace('__UPDATED__', updated))
 open(os.path.join(R, 'index.html'), 'w').write(html)
 for f in ['logo-white.svg', 'wordmark-orange.png']: shutil.copy(os.path.join(B, f), R)
 # One landing page per set (set/<no>/), same data as the catalogue page.
 sys.path.insert(0, B); import set_pages
-set_pages.SHIP = SHIP
+set_pages.SHIP = SHIP; set_pages.TESTI = TESTI
 n_pages, n_specs = set_pages.build(R, out, camps, set(photos), updated)
 # New sets get a marketplace photo + Brickset specs via the "Marketplace assets" GitHub Action.
 _st = os.path.join(R, '_marketplace', 'sets.txt')
