@@ -189,6 +189,13 @@ a.name:hover{color:var(--orange-deep)}
 .tcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .tcta a{display:inline-block;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;text-decoration:none}
 .tcta .g{background:#fff;color:var(--ink)}.tcta .s{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.rv{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.rv blockquote{margin:0;background:#2a2e35;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.rv .st{color:#ffc400;letter-spacing:2px;font-size:15px}
+.rv p{font-size:15px;line-height:1.45}
+.rv cite{font-style:normal;font-size:13px;opacity:.75;margin-top:auto}
+.rvhead{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:700}
+.rvhead .big{font-size:26px;color:#ffc400;font-family:'Bricolage Grotesque',system-ui,sans-serif}
 @media(max-width:560px){.trow{grid-auto-columns:72%}.testi h2{font-size:23px}}
 .pohead{grid-column:1/-1;border-radius:16px;padding:16px 20px;background:linear-gradient(120deg,#1c1f24,#3a2a12 70%,#ff6000 160%);color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .pohead h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px}
@@ -649,6 +656,13 @@ if (TESTI.items.length) {
   $("testiw").innerHTML = `<h2>Sudah pindah rumah 🏠</h2><p class="sub">Set dari KlikBrik! yang sudah sampai di tangan pembeli. Original, segel, dikemas rapi.</p><div class="trow">${cards}</div>
     <div class="tcta">${TESTI.google?`<a class="g" href="${TESTI.google}" target="_blank" rel="noopener">★ Lihat ulasan kami di Google</a>`:''}<a class="s" href="${waLink("Halo KlikBrik! Aku mau kirim foto set yang aku beli 😊")}" target="_blank" rel="noopener">Sudah belanja? Kirim foto set kamu</a></div>`;
   $("testi").hidden = false;
+}
+if (TESTI.reviews && TESTI.reviews.length) {
+  const rv = `<div class="rvhead"><span class="big">★ ${esc(TESTI.rating)}</span><span>dari ${TESTI.count} ulasan Google</span></div><div class="rv">${TESTI.reviews.map(r=>`<blockquote><span class="st">★★★★★</span><p>“${esc(r.text)}”</p><cite>${esc(r.name)} · ulasan Google</cite></blockquote>`).join("")}</div>`;
+  const tc = document.querySelector("#testiw .tcta");
+  if (tc) tc.insertAdjacentHTML("beforebegin", rv); else { $("testiw").innerHTML = `<h2>Kata mereka</h2>` + rv; $("testi").hidden = false; }
+  const pills = document.querySelector(".hero .pills");
+  if (pills && TESTI.rating) pills.insertAdjacentHTML("afterbegin", `<span>★ ${esc(TESTI.rating)} · ${TESTI.count} ulasan Google</span>`);
 }
 // --- initial view
 window.addEventListener("hashchange", () => go(location.hash.slice(1), false, true));

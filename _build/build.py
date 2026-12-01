@@ -164,7 +164,7 @@ if pub and not A.keep_prices:
 # Testimoni (Prima, 1 Dec 2026): _build/testimoni.json -> homepage section + matching set pages.
 _ts = os.path.join(B, 'testimoni.json')
 TESTI = json.load(open(_ts)) if os.path.exists(_ts) else {'items': []}
-TESTI = {'google': TESTI.get('google'), 'items': [it for it in TESTI.get('items', []) if os.path.exists(os.path.join(R, 'img', 'testi', it['img'] + '.jpg'))]}
+TESTI = {'google': TESTI.get('google'), 'rating': TESTI.get('rating'), 'count': TESTI.get('count'), 'reviews': TESTI.get('reviews', []), 'items': [it for it in TESTI.get('items', []) if os.path.exists(os.path.join(R, 'img', 'testi', it['img'] + '.jpg'))]}
 photos = sorted(f[:-4] for f in os.listdir(os.path.join(R, 'img')) if f.endswith('.jpg'))
 t = open(os.path.join(B, 'template.html')).read()
 html = (t.replace('__PHOTOS__', json.dumps(photos))
