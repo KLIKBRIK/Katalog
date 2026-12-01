@@ -50,6 +50,7 @@ h1{font-size:clamp(28px,4.4vw,42px);font-weight:800}
 .tp figure{margin:0;background:#fffaf0;border-radius:6px;padding:8px 8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .tp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block}
 .tp figcaption{font-size:13.5px;font-weight:700;margin:8px 2px 0}
+.rq{margin:0 0 10px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}.rq span{color:#f5a400;letter-spacing:2px}.rq p{margin:6px 0;font-size:15px}.rq cite{font-style:normal;font-size:13px;color:#6b6f76}
 .tp-g{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline}
 .pricebox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:16px}
 .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
@@ -228,11 +229,14 @@ def page(d, all_sets, camp, photos, mp, specs, updated):
     same.sort(key=lambda o: abs(o['dm'] - d['dm']))
     rel = ''.join(f'<a href="../{o["n"]}/"><b>{E(o["name"])}</b><span>No. set {o["n"]}</span><i>{rp(o["dm"])}</i></a>' for o in same[:8])
     tl = [t for t in TESTI.get('items', []) if n in t['sets']]
+    rl = [r for r in TESTI.get('reviews', []) if n in r.get('sets', [])]
     testi_html = ''
+    if rl:
+        testi_html += '<section><h2>Kata pembeli set ini</h2>' + ''.join(f'<blockquote class="rq"><span>★★★★★</span><p>“{E(r["text"])}”</p><cite>{E(r["name"])} · ulasan Google</cite></blockquote>' for r in rl) + '</section>'
     if tl:
         figs = ''.join(f'<figure><img loading="lazy" src="../../img/testi/{t["img"]}.jpg" alt="{E(t["title"])}"><figcaption>{E(t["title"])}</figcaption></figure>' for t in tl)
         g = f'<a class="tp-g" href="{E(TESTI["google"])}" target="_blank" rel="noopener">★ Lihat ulasan kami di Google</a>' if TESTI.get('google') else ''
-        testi_html = f'<section><h2>Sudah dibawa pulang pembeli KlikBrik! 🏠</h2><div class="tp">{figs}</div>{g}</section>'
+        testi_html += f'<section><h2>Sudah dibawa pulang pembeli KlikBrik! 🏠</h2><div class="tp">{figs}</div>{g}</section>'
     rel_html = f'<section><h2>Set {E(theme)} lainnya</h2><div class="rel">{rel}</div></section>' if rel else ''
     ld = {"@context": "https://schema.org", "@type": "Product", "name": f"LEGO {theme} {n} {name}", "sku": n, "mpn": n,
           "brand": {"@type": "Brand", "name": "LEGO"}, "image": og_image(d, photos, mp), "description": desc,
