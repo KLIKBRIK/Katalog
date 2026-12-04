@@ -2,6 +2,21 @@
  "_note": "Testimoni (Prima, 1 Dec 2026): real buyer photos (img/testi/), shown on the homepage ('Sudah pindah rumah') and on the set pages of the sets in 'sets'. Only real buyers, photos Prima posted with their OK. Add a new one: put a 720x900 JPG in img/testi/ and add an entry (newest first). 'reviews' = Prima's Google reviews copied word for word (first name + initial). 'google' link stays empty until the Google Business Profile is verified (1 Dec 2026: verification not successful, reviews not public yet) - then put the share link back.",
  "items": [
   {
+   "img": "f1-rb20-mcl39",
+   "title": "Red Bull RB20 + McLaren MCL39 udah siap balapan! 🏁",
+   "sets": [
+    "42206",
+    "42228"
+   ]
+  },
+  {
+   "img": "marvel-logo",
+   "title": "MARVEL Logo & Minifigures udah sampai, amannn!",
+   "sets": [
+    "76313"
+   ]
+  },
+  {
    "img": "atat-avengers",
    "title": "Imperial Remnant AT-AT + Avengers Tower langsung diborong!",
    "sets": [
