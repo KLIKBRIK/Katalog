@@ -77,3 +77,10 @@ Pre-order page (Prima, 1 Dec 2026): tab "📦 Pre-order" / link #preorder. `_bui
 Testimoni (Prima, 1 Dec 2026): `_build/testimoni.json` + photos in img/testi/<name>.jpg (720x900, 4:5). Homepage section
 "Sudah pindah rumah" (above "Kenapa aman belanja") + "Sudah dibawa pulang pembeli KlikBrik!" on the set pages of each
 entry's "sets". "google" = Prima's Google review link (button). Only real buyers whose photos Prima has posted.
+
+Campaign without Campaign Guide rows + landing page (Prima, 6 Dec 2026: Santa Sale, 6-31 Dec, 25 sets): put the dates in
+`_build/campaign_overrides.json` ("start", "end", optional "page": "santa/") and the per-set prices in `campaign_prices.json`
+under the same name. `campaigns.active` then runs it on those dates in every build (full or --keep-prices). With "page",
+`_build/landing.py` writes <page>/index.html (Christmas look when the name has santa/natal/xmas), and the campaign hero
+slide links there. The landing page hides its prices by itself after the end date and points to the catalogue.
+Santa Sale prices come from the team sheet tab 'Sale Desember 2026' (owner tab of the same name in KlikBrik_Workbook).
