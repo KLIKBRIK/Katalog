@@ -179,6 +179,9 @@ for f in ['logo-white.svg', 'wordmark-orange.png']: shutil.copy(os.path.join(B, 
 sys.path.insert(0, B); import set_pages
 set_pages.SHIP = SHIP; set_pages.TESTI = TESTI
 n_pages, n_specs = set_pages.build(R, out, camps, set(photos), updated)
+import landing  # campaign landing pages (campaign_overrides.json "page", e.g. santa/ - Prima 6 Dec 2026)
+for c in camps:
+    if c.get('page'): print(f"landing page {c['page']}: {landing.build(R, c, out, set(photos))} sets")
 # New sets get a marketplace photo + Brickset specs via the "Marketplace assets" GitHub Action.
 _st = os.path.join(R, '_marketplace', 'sets.txt')
 if os.path.exists(_st):

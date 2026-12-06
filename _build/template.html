@@ -149,6 +149,8 @@ a.name:hover{color:var(--orange-deep)}
 .slide .imgs .pl{font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3)}
 .slide .badge{position:absolute;top:-6px;right:4%;z-index:2;background:#ffd166;color:#1c1f24;font-weight:900;font-size:14px;padding:8px 12px;border-radius:999px;transform:rotate(8deg);box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .s-bf{background:linear-gradient(120deg,#0d0d10 0%,#2b0816 55%,#e0115f 135%)}
+.s-xmas{background:linear-gradient(120deg,#0b3d2a 0%,#127a46 50%,#c8102e 115%);--hl:#ffd166}
+.s-xmas::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 60% 70%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 80% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 40% 85%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 10% 75%,#fff 50%,transparent 51%);opacity:.55}
 .s-bundle{background:linear-gradient(120deg,#0b4d2d 0%,#127a46 55%,#e0115f 150%);--hl:#ffd166}
 .s-all{background:linear-gradient(120deg,#ff6000 0%,#d9480f 100%);--hl:#1c1f24}
 .s-soon{background:linear-gradient(120deg,#3b1212 0%,#8f1d1d 60%,#ff6000 150%)}
@@ -562,7 +564,7 @@ if (CAMP) {
   const maxd = Math.max(...DATA.filter(d=>d.cp&&!d.cp.gift).map(d=>Math.round((1-d.cp.dmS/d.cp.dmN)*100)));
   const pb = $("promobar"); pb.hidden = false;
   const endTxt = CAMP.start===CAMP.end ? "hari ini saja, sampai 23.59 WIB" : "sampai " + new Date(CAMP.end+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long"}) + " 23.59 WIB";
-  pb.innerHTML = `🔥 PROMO ${esc(CAMP.name)}: diskon s.d ${maxd}% untuk ${n} set${ng?` + ${ng} set dapat GRATIS set`:''}${BUNDLES.length?` + ${BUNDLES.length} Paket Bonus`:''}<small>${endTxt} · bayar selama promo = harga terkunci</small>`;
+  pb.innerHTML = `${/santa|natal|xmas|christmas/i.test(CAMP.name)?'🎅':'🔥'} PROMO ${esc(CAMP.name)}: diskon s.d ${maxd}% untuk ${n} set${ng?` + ${ng} set dapat GRATIS set`:''}${BUNDLES.length?` + ${BUNDLES.length} Paket Bonus`:''}<small>${endTxt} · bayar selama promo = harga terkunci</small>`;
 }
 const VIEWS = ["promo","bundling","semua","preorder","segera-retired","eksklusif"];
 const PON = DATA.filter(d=>d.po).length;
@@ -609,7 +611,8 @@ function slides(){
     const disc = DATA.filter(d=>d.cp&&!d.cp.gift);
     const maxd = Math.max(...disc.map(d=>Math.round((1-d.cp.dmS/d.cp.dmN)*100)));
     const top = disc.filter(d=>d.dm>=1500000).sort((a,b)=>cpPct(b)-cpPct(a)).slice(0,3).map(d=>d.n);
-    S.push(`<a class="slide s-bf" href="#promo"><div><span class="kick">${esc(CAMP.name)} · s.d ${until}</span><h3>Diskon s.d <em>${maxd}%</em><br>untuk ${disc.length} set LEGO</h3><p>Harga promo terkunci begitu kamu bayar. 100% original &amp; segel, ready stock &amp; pre-order.</p><span class="cta">Lihat semua promo →</span></div><div class="imgs"><span class="badge">−${maxd}%</span>${top.map(simg).join("")}</div></a>`);
+    const xmas = /santa|natal|xmas|christmas/i.test(CAMP.name);
+    S.push(`<a class="slide ${xmas?'s-xmas':'s-bf'}" href="${CAMP.page||'#promo'}"><div><span class="kick">${xmas?'🎅 ':''}${esc(CAMP.name)} · s.d ${until}</span><h3>Diskon s.d <em>${maxd}%</em><br>untuk ${disc.length} set LEGO</h3><p>Harga promo terkunci begitu kamu bayar. 100% original &amp; segel, ready stock &amp; pre-order.</p><span class="cta">${CAMP.page?"Buka halaman "+esc(CAMP.name):"Lihat semua promo"} →</span></div><div class="imgs"><span class="badge">−${maxd}%</span>${top.map(simg).join("")}</div></a>`);
     const nGS = DATA.filter(d=>d.cp&&d.cp.gift).length, nB = BUNDLES.length + nGS;
     if (nB) {
       const b = BUNDLES[0] || {main:"",gift:""};
@@ -649,7 +652,7 @@ function slides(){
   ["mouseleave","touchend"].forEach(e=>hs.addEventListener(e,()=>{ setTimeout(()=>paused=false, 4000); },{passive:true}));
   mark(); setInterval(()=>{ if(!paused && !document.hidden) to(i+1); }, 5000);
   window.addEventListener("resize", ()=>tr.scrollTo({left:i*tr.clientWidth}));
-  tr.addEventListener("click", e=>{ const a=e.target.closest("a.slide"); if(!a) return; e.preventDefault(); go(a.getAttribute("href").slice(1), true, true); });
+  tr.addEventListener("click", e=>{ const a=e.target.closest("a.slide"); if(!a) return; const hr=a.getAttribute("href"); if(!hr.startsWith("#")) return; e.preventDefault(); go(hr.slice(1), true, true); });
 })();
 // --- testimoni (real buyers, _build/testimoni.json)
 if (TESTI.items.length) {

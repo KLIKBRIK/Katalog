@@ -62,7 +62,14 @@ def active(guide_path, salelist_path=None, today=None):
     import os
     pp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'campaign_prices.json')
     cp = json.load(open(pp)) if os.path.exists(pp) else {}
+    # A campaign can also live only here (Prima, 6 Dec 2026: Santa Sale): dates in campaign_overrides.json
+    # ("start" + "end", optional "page" = its own landing page) + its prices in campaign_prices.json, no Campaign Guide rows.
+    for name, o in ov.items():
+        if name in camps or name not in cp or not (o.get('start') and o.get('end')): continue
+        s, e = datetime.date.fromisoformat(o['start']), datetime.date.fromisoformat(o['end'])
+        if s <= today <= e: camps[name] = dict(name=name, start=s.isoformat(), end=e.isoformat(), items={})
     for name, c in camps.items():
+        if ov.get(name, {}).get('page'): c['page'] = ov[name]['page']
         for sn, it in cp.get(name, {}).items():
             g = c['items'].get(sn, {})
             new = dict(disc=it['disc'], dmN=it['dmN'], dmS=it['dmS'], mkt=it['mkt'])
