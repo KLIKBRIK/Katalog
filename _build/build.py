@@ -6,7 +6,7 @@ published on the last weekly (Sunday) update; only today's campaign promo is add
 prints the price changes vs the published site (PRICE CHANGES / CHG lines) so the marketplaces can be updated once a week.
 <campaign_guide.json> = values of 'Campaign Guide'!A6:J700, <1111_sale_list.json> = values of '11.11 Sale List'!A5:L600.
 Only campaigns running today (Jakarta time) are put in the page.
-<catalogue_values.json> = Google Sheets values result for range Catalogue!A5:N700 (column N = Eksklusif flag)
+<catalogue_values.json> = Google Sheets values result for range Catalogue!A5:N1000 (column N = Eksklusif flag)
 of KlikBrik_Workbook (1tOwj3ar0kDT-qIenjcNpvpceLjm7aQiBOuVLZ01hXdE), as {"values":[[...],...]}.
 Only public columns are used: set no, name, theme, where to sell, Shopee, Tokopedia,
 IG/DM price, official store price (shown as "Harga Pasaran"), status, put in catalogue, Stok KlikBrik (col M).
