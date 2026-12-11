@@ -619,6 +619,18 @@ function slides(){
       const b = BUNDLES[0] || {main:"",gift:""};
       S.push(`<a class="slide s-bundle" href="#bundling"><div><span class="kick">🎁 Bundling ${esc(CAMP.name)}</span><h3>Beli 1 set,<br>bawa pulang <em>2!</em></h3><p>${nB} bundling: ${BUNDLES.length} Paket Bonus dengan harga paket + ${nGS} set besar dapat GRATIS set kecil. Stok bonus terbatas.</p><span class="cta">Lihat semua bundling →</span></div><div class="imgs"><span class="badge">GRATIS</span>${b.main?simg(b.main)+'<span class="pl">+</span>'+simg(b.gift):''}</div></a>`);
     }
+    // Other campaigns running at the same time that have their own page (Prima, 12 Dec 2026: Santa Sale next to 12.12)
+    for (const c of CAMPS) {
+      if (c === CAMP || !c.page || !(c.start <= TODAY && TODAY <= c.end)) continue;
+      const its = Object.entries(c.items).filter(([n,it])=>byNo[n] && !it.gift && it.dmS && it.dmS < it.dmN);
+      if (!its.length) continue;
+      const pct = it => Math.round((1-it.dmS/it.dmN)*100);
+      const md = Math.max(...its.map(([n,it])=>pct(it)));
+      const tp = its.sort((a,b)=>pct(b[1])-pct(a[1])||b[1].dmN-a[1].dmN).slice(0,3).map(([n])=>n);
+      const cx = /santa|natal|xmas|christmas/i.test(c.name);
+      const cu = new Date(c.end+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long"});
+      S.push(`<a class="slide ${cx?'s-xmas':'s-bf'}" href="${c.page}"><div><span class="kick">${cx?'🎅 ':''}${esc(c.name)} · s.d ${cu}</span><h3>${cx?'Kado Natal lebih hemat,<br>':''}diskon s.d <em>${md}%</em>${cx?'':'<br>untuk '+its.length+' set LEGO'}</h3><p>${its.length} set pilihan${cx?' untuk kado Natal':''}. Harga promo terkunci begitu kamu bayar.</p><span class="cta">Buka halaman ${esc(c.name)} →</span></div><div class="imgs"><span class="badge">−${md}%</span>${tp.map(simg).join("")}</div></a>`);
+    }
   }
   if (PON) {
     const big = DATA.filter(d=>d.po).sort((a,b)=>b.dm-a.dm).slice(0,3).map(d=>d.n);
