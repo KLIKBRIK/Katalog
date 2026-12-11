@@ -84,3 +84,11 @@ under the same name. `campaigns.active` then runs it on those dates in every bui
 `_build/landing.py` writes <page>/index.html (Christmas look when the name has santa/natal/xmas), and the campaign hero
 slide links there. The landing page hides its prices by itself after the end date and points to the catalogue.
 Santa Sale prices come from the team sheet tab 'Sale Desember 2026' (owner tab of the same name in KlikBrik_Workbook).
+
+Sale 12.12 (Prima, 11 Dec 2026): 12-13 Dec 2026, no Campaign Guide rows. Dates in campaign_overrides.json "12.12" (with
+"priority": 1 so it is the campaign shown, and "merge": ["Santa Sale"] so the Santa Sale sets keep their promo inside it;
+for a set in both, the lower DM sale price wins). Prices from the team sheet 'KlikBrik Team Penjualan' tab 'Sale 12.12'
+(A1:I400, live from the owner tab, incl. the 3 Speed Champions 77254/77243/77242 added 11 Dec), rebuilt with:
+  python3 _build/campaign_simple.py "12.12" <sale_1212_tab.json>      (sets under 5% discount are left out)
+build.py drops a campaign Shopee/Tokopedia sale price that is not below the set's published marketplace price (NOTE line).
+Santa Sale shows again from 14 Dec (rebuild that day so the set pages switch back too).

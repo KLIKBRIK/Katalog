@@ -82,4 +82,12 @@ def active(guide_path, salelist_path=None, today=None):
         # Paket Bonus bundles (main set + free bonus set, one price per channel)
         bl = cp.get('_bundles', {}).get(name)
         if bl: c['bundles'] = bl
-    return list(camps.values())
+    # The site shows ONE campaign at a time (the first running one). Overlapping campaigns (Prima, 11 Dec 2026: 12.12 on
+    # 12-13 Dec inside Santa Sale 6-31 Dec): "priority" (higher first) picks the one shown, and "merge": [names] carries
+    # the other campaign's sets into it, so no set loses its promo; for a set in both, the lower DM sale price wins.
+    for name, c in camps.items():
+        for other in ov.get(name, {}).get('merge', []):
+            for sn, it in camps.get(other, {}).get('items', {}).items():
+                if sn not in c['items'] or (it.get('dmS') and it['dmS'] < (c['items'][sn].get('dmS') or 10**12)):
+                    c['items'][sn] = dict(it)
+    return sorted(camps.values(), key=lambda c: -ov.get(c['name'], {}).get('priority', 0))

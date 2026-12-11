@@ -165,6 +165,15 @@ if pub and not A.keep_prices:
 _ts = os.path.join(B, 'testimoni.json')
 TESTI = json.load(open(_ts)) if os.path.exists(_ts) else {'items': []}
 TESTI = {'google': TESTI.get('google'), 'rating': TESTI.get('rating'), 'count': TESTI.get('count'), 'reviews': TESTI.get('reviews', []), 'items': [it for it in TESTI.get('items', []) if os.path.exists(os.path.join(R, 'img', 'testi', it['img'] + '.jpg'))]}
+# A campaign's marketplace sale price must be below that set's published Shopee/Tokopedia price, else it is dropped
+# (the card would show a "sale" price above the normal one; Dec 2026: 12.12 prices vs last Sunday's site prices).
+_pub = {o['n']: o for o in out}
+for c in camps:
+    for sn, it in c['items'].items():
+        o = _pub.get(sn, {})
+        for k, nk in (('shpS', 'shp'), ('tokS', 'tok')):
+            if it.get(k) and not it.get(nk + 'N') and o.get(nk) and it[k] >= o[nk]:
+                print(f"NOTE {c['name']} {sn}: {k} {it[k]} >= site {nk} {o[nk]} -> marketplace sale price dropped"); it[k] = None
 photos = sorted(f[:-4] for f in os.listdir(os.path.join(R, 'img')) if f.endswith('.jpg'))
 t = open(os.path.join(B, 'template.html')).read()
 html = (t.replace('__PHOTOS__', json.dumps(photos))
