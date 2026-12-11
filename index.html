@@ -600,8 +600,9 @@ if (!PON) $("tab-pre").hidden = true;
 $("tab-ex").textContent = "💎 Retired & Eksklusif"; $("tab-ex").onclick = () => go("eksklusif", true);
 if (!EXN) $("tab-ex").hidden = true;
 if (CAMP) {
-  $("promobar").insertAdjacentHTML("beforeend", '<span class="pbgo">Lihat promo →</span>');
-  $("promobar").onclick = () => go("promo", true, true);
+  // Campaign with its own landing page (e.g. 1212/, santa/): the top bar opens that page (Prima, 12 Dec 2026).
+  $("promobar").insertAdjacentHTML("beforeend", CAMP.page ? `<span class="pbgo">Buka halaman ${esc(CAMP.name)} →</span>` : '<span class="pbgo">Lihat promo →</span>');
+  $("promobar").onclick = () => CAMP.page ? (location.href = CAMP.page) : go("promo", true, true);
 }
 // --- hero slider
 function simg(n){ return `<img loading="lazy" data-n="${n}" ${PFB} src="${pimg(n)}" alt="">`; }
