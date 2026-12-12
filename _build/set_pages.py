@@ -334,9 +334,9 @@ def add_flash(root):
         if FLASH_MARK in h:
             h = h[:h.index(FLASH_MARK)] + h[h.index('<!--/flash-->') + len('<!--/flash-->'):]
         cfg = json.dumps({'end': fl['end'], 'n': sn, 'dmN': it['dmN'], 'dmS': it['dmS'], 'txt': fl.get('endTxt', '')})
-        js = (FLASH_MARK + '<style>.flbox{background:linear-gradient(120deg,#12061f,#3b0a8f 65%,#ffb800 160%);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}'
-              '.flbox .k{font-weight:800;color:#ffd60a;font-size:13px;letter-spacing:.3px}.flbox s{opacity:.75}.flbox .p{font-size:30px;font-weight:800;margin:2px 0}'
-              '.flbox .c{display:inline-block;background:#ffd60a;color:#1a0b2e;border-radius:8px;padding:3px 9px;font-weight:800;font-variant-numeric:tabular-nums}.flbox small{display:block;opacity:.85;margin-top:6px}</style>'
+        js = (FLASH_MARK + '<style>.flbox{background:linear-gradient(120deg,#070f24,#13295a 65%,#c9a24a 160%);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}'
+              '.flbox .k{font-weight:800;color:#e8c170;font-size:13px;letter-spacing:.3px}.flbox s{opacity:.75}.flbox .p{font-size:30px;font-weight:800;margin:2px 0}'
+              '.flbox .c{display:inline-block;background:#e8c170;color:#0b1530;border-radius:8px;padding:3px 9px;font-weight:800;font-variant-numeric:tabular-nums}.flbox small{display:block;opacity:.85;margin-top:6px}</style>'
               '<script>(function(){var F=' + cfg + ',E=Date.parse(F.end);if(Date.now()>=E)return;'
               'var rp=function(v){return "Rp"+v.toLocaleString("id-ID")};var b=document.querySelector(".pricebox");if(!b)return;'
               'var x=document.createElement("div");x.className="flbox";x.innerHTML=\'<div class="k">⚡ FLASH SALE −\'+Math.round((1-F.dmS/F.dmN)*100)+\'%</div><div>Harga normal <s>\'+rp(F.dmN)+\'</s></div><div class="p">\'+rp(F.dmS)+\'</div><span class="c">⏱ Berakhir dalam <b class="fcd">--:--:--</b></span><small>\'+F.txt+\' · khusus order Direct via WhatsApp / DM</small>\';'

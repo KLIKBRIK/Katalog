@@ -110,16 +110,16 @@ a.name:hover{color:var(--orange-deep)}
 #tab-promo[aria-selected=true]{background:linear-gradient(90deg,#e0115f,#ff6000);color:#fff}
 .promo-bar{cursor:pointer}
 /* Flash Sale (Prima, 12 Dec 2026) - hidden by the page itself after FLASH.end */
-.flash-bar{background:linear-gradient(90deg,#1a0b2e,#5b0fd1 55%,#ffb800 140%);color:#fff;text-align:center;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.2px}
-.flash-bar .fcd{display:inline-block;background:#ffd60a;color:#1a0b2e;border-radius:8px;padding:2px 8px;margin-left:6px;font-variant-numeric:tabular-nums}
+.flash-bar{background:linear-gradient(90deg,#070f24,#16306b 50%,#070f24);border-bottom:3px solid #c9a24a;color:#fff;text-align:center;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.2px}
+.flash-bar .fcd{display:inline-block;background:#e8c170;color:#0b1530;border-radius:8px;padding:2px 8px;margin-left:6px;font-variant-numeric:tabular-nums}
 .flash-bar small{display:block;font-weight:500;opacity:.9;font-size:12px;margin-top:3px}
-#tab-flash{color:#5b0fd1}
-#tab-flash[aria-selected=true]{background:linear-gradient(90deg,#5b0fd1,#ffb800);color:#fff}
-.tag.flash{background:#5b0fd1;color:#ffd60a;font-size:12px}
-.lbl.flash{color:#5b0fd1;font-weight:800}
-.fcdbox{display:inline-block;margin-top:4px;background:#1a0b2e;color:#ffd60a;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.s-flash{background:linear-gradient(120deg,#12061f 0%,#3b0a8f 55%,#ffb800 140%)}
-.s-flash .badge{background:#ffd60a;color:#1a0b2e}
+#tab-flash{color:#16306b}
+#tab-flash[aria-selected=true]{background:linear-gradient(90deg,#16306b,#c9a24a);color:#fff}
+.tag.flash{background:#16306b;color:#e8c170;font-size:12px}
+.lbl.flash{color:#16306b;font-weight:800}
+.fcdbox{display:inline-block;margin-top:4px;background:#0b1530;color:#e8c170;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.s-flash{background:linear-gradient(120deg,#070f24 0%,#13295a 55%,#c9a24a 140%)}
+.s-flash .badge{background:#e8c170;color:#0b1530}
 .tag.gift{background:#127a46;color:#fff;font-size:12px}
 .giftnote{background:#e6f4ec;color:#0d5c35;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:700;line-height:1.3}
 .giftnote small{display:block;font-weight:500;font-size:12px}
@@ -597,7 +597,7 @@ const POMONTHS = [...new Set(DATA.filter(d=>d.po).map(d=>d.po.slice(0,7)))].sort
 const EXN = DATA.filter(d=>d.ex).length, SOON = DATA.filter(d=>d.st==="Retiring soon").length;
 function vhead(v){
   const el=$("vhead");
-  if (v==="flash") { el.style.background="linear-gradient(120deg,#12061f,#3b0a8f 60%,#ffb800 150%)"; el.innerHTML=`<h2>⚡ Flash Sale · berakhir dalam <span class="fcd">--:--:--</span></h2><p>${Object.keys(FL.items).length} set pilihan dengan harga flash, ${esc(FL.endTxt)}. Harga flash khusus order Direct via WhatsApp / DM, terkunci begitu kamu bayar sebelum 22.00 WIB.</p>`; el.hidden=false; return; }
+  if (v==="flash") { el.style.background="linear-gradient(120deg,#070f24,#13295a 60%,#c9a24a 150%)"; el.innerHTML=`<h2>⚡ Flash Sale · berakhir dalam <span class="fcd">--:--:--</span></h2><p>${Object.keys(FL.items).length} set pilihan dengan harga flash, ${esc(FL.endTxt)}. Harga flash khusus order Direct via WhatsApp / DM, terkunci begitu kamu bayar sebelum 22.00 WIB.</p>`; el.hidden=false; return; }
   if (v==="eksklusif") { el.style.background="linear-gradient(120deg,#0f1526,#2d2350 60%,#8a6d1f 140%)"; el.innerHTML=`<h2>💎 Koleksi Retired &amp; Eksklusif</h2><p>Set langka yang sudah tidak diproduksi LEGO atau sulit dicari, stok sangat terbatas di KlikBrik!. Kondisi baru &amp; segel. Tanya ketersediaan lewat WhatsApp.</p>`; el.hidden=false; }
   else if (v==="preorder") { el.style.background="linear-gradient(120deg,#1c1f24,#3a2a12 65%,#ff6000 150%)"; el.innerHTML=`<h2>📦 Pre-order set baru</h2><p>${PON} set LEGO yang belum rilis. Pesan sekarang dengan harga PO, harga terkunci begitu kamu bayar, dan set dikirim begitu rilis. Tanggal rilis tertulis di setiap set.</p>`; el.hidden=false; }
   else if (v==="segera-retired") { el.style.background="linear-gradient(120deg,#3b1212,#8f1d1d 60%,#ff6000 150%)"; el.innerHTML=`<h2>⏳ Segera retired</h2><p>${SOON} set ini akan segera berhenti diproduksi LEGO. Setelah retired, harganya biasanya naik dan stok makin sulit dicari. Amankan sekarang.</p>`; el.hidden=false; }
