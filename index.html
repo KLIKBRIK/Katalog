@@ -109,6 +109,17 @@ a.name:hover{color:var(--orange-deep)}
 #tab-ex[aria-selected=true]{background:linear-gradient(90deg,#2d2350,#8a6d1f);color:#fff}
 #tab-promo[aria-selected=true]{background:linear-gradient(90deg,#e0115f,#ff6000);color:#fff}
 .promo-bar{cursor:pointer}
+/* Flash Sale (Prima, 12 Dec 2026) - hidden by the page itself after FLASH.end */
+.flash-bar{background:linear-gradient(90deg,#1a0b2e,#5b0fd1 55%,#ffb800 140%);color:#fff;text-align:center;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;letter-spacing:.2px}
+.flash-bar .fcd{display:inline-block;background:#ffd60a;color:#1a0b2e;border-radius:8px;padding:2px 8px;margin-left:6px;font-variant-numeric:tabular-nums}
+.flash-bar small{display:block;font-weight:500;opacity:.9;font-size:12px;margin-top:3px}
+#tab-flash{color:#5b0fd1}
+#tab-flash[aria-selected=true]{background:linear-gradient(90deg,#5b0fd1,#ffb800);color:#fff}
+.tag.flash{background:#5b0fd1;color:#ffd60a;font-size:12px}
+.lbl.flash{color:#5b0fd1;font-weight:800}
+.fcdbox{display:inline-block;margin-top:4px;background:#1a0b2e;color:#ffd60a;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.s-flash{background:linear-gradient(120deg,#12061f 0%,#3b0a8f 55%,#ffb800 140%)}
+.s-flash .badge{background:#ffd60a;color:#1a0b2e}
 .tag.gift{background:#127a46;color:#fff;font-size:12px}
 .giftnote{background:#e6f4ec;color:#0d5c35;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:700;line-height:1.3}
 .giftnote small{display:block;font-weight:500;font-size:12px}
@@ -231,6 +242,7 @@ footer p+p{margin-top:6px}
 </head>
 <body>
 
+<div class="flash-bar" id="flashbar" hidden></div>
 <div class="promo-bar" id="promobar" hidden></div>
 <header class="top">
   <div class="wrap">
@@ -257,6 +269,7 @@ footer p+p{margin-top:6px}
 <div class="controls">
   <div class="wrap">
     <div class="tabs" id="tabs" hidden>
+      <button class="tab" id="tab-flash" hidden></button>
       <button class="tab" id="tab-promo"></button>
       <button class="tab" id="tab-all">Semua set</button>
       <button class="tab" id="tab-pre">📦 Pre-order</button>
@@ -330,6 +343,9 @@ const SHIP = {"2027-01": "Dikirim minggu pertama Januari 2027"};
 const TESTI = {"google": "", "rating": "5,0", "count": 5, "reviews": [{"name": "Massimo G.", "text": "Bought the Playstation set here, and it came flawless, super quick and MISB. Definitely recommend lego lovers who wish to buy lego at such a great price! Being fairly new in Indonesia, I thought it was going to be hard for me to continue my lego hobby, but this shop was all I needed. definitely will purchase again. Thx Klikbrik!", "sets": ["72306"], "tr": "Beli set PlayStation di sini, datangnya mulus tanpa cacat, super cepat, dan masih segel (MISB). Sangat aku rekomendasikan buat pecinta LEGO yang mau beli LEGO dengan harga semurah ini! Karena aku masih cukup baru di Indonesia, aku kira bakal susah lanjutin hobi LEGO-ku, tapi toko ini ternyata semua yang aku butuhkan. Pasti bakal beli lagi. Makasih KlikBrik!"}, {"name": "Nur H.", "text": "Tempatnya Lego ori best untuk tambah koleksi 👌🏻💃"}, {"name": "Arief P.", "text": "jamin pasti Original LEGO, sangat sangat trustworthy, gausah ragu beli disini"}, {"name": "Adithya S.", "text": "Abis beli LEGO mandalorian disini, paketnya nyampe dengan baik, packagingnya jugaaa rapih dan cakep poll!! thanks klikbrik!! ❤️❤️"}, {"name": "Farrel M.", "text": "barang yang diterima bagus dan sesuai dari deskripsi yang dikasih! produk sempurna tanpa adanya kerusakan ataupun keterlambatan. Sangat saya rekomendasikan tempat ini!"}], "items": [{"img": "f1-rb20-mcl39", "title": "Red Bull RB20 + McLaren MCL39 udah siap balapan! 🏁", "sets": ["42206", "42228"]}, {"img": "marvel-logo", "title": "MARVEL Logo & Minifigures udah sampai, amannn!", "sets": ["76313"]}, {"img": "atat-avengers", "title": "Imperial Remnant AT-AT + Avengers Tower langsung diborong!", "sets": ["75454", "76269"]}, {"img": "xmansion-1", "title": "X-Mansion-nya udah pindah rumah!", "sets": ["76294"]}, {"img": "xmansion-2", "title": "Satu lagi X-Mansion udah pindah rumah!", "sets": ["76294"]}, {"img": "arkham", "title": "Penghuni baru Arkham udah pindah rumah!", "sets": ["76300"]}]};
 const TODAY = new Date(Date.now()+7*3600e3).toISOString().slice(0,10); // Jakarta date
 const CAMP = CAMPS.find(c => c.start <= TODAY && TODAY <= c.end) || null;
+const FLASH = {"name":"Flash Sale","end":"2026-12-12T22:00:00+07:00","endTxt":"hari ini sampai 22.00 WIB","items":{"75419":{"dmN":20369000,"dmS":17350000},"11377":{"dmN":13009000,"dmS":11500000},"10316":{"dmN":10669000,"dmS":9300000},"76457":{"dmN":8000000,"dmS":7000000},"11370":{"dmN":5569000,"dmS":4850000},"76968":{"dmN":5300000,"dmS":4500000},"31212":{"dmN":4600000,"dmS":3500000},"71847":{"dmN":3799000,"dmS":3000000},"76354":{"dmN":7609000,"dmS":6000000},"10365":{"dmN":6789000,"dmS":5650000}},"note":"Flash sale Prima 12 Dec 2026, DM/WA price only, ends 22:00 WIB. Page hides it by itself after the end time."};
+const FL_END = FLASH ? Date.parse(FLASH.end) : 0;
+const FL = FLASH && Date.now() < FL_END ? FLASH : null; // flash sale with an exact end time (WIB)
 for (let i = DATA.length-1; i >= 0; i--) if (DATA[i].x && !(CAMP && CAMP.items[DATA[i].n])) DATA.splice(i,1);
 // a pre-order set whose release date has come is a normal set (the next build updates the rest)
 DATA.forEach(d => { if (d.po && d.po <= TODAY) { delete d.po; if (d.st==="Pre-order") d.st="Available"; } });
@@ -358,6 +374,8 @@ const STUDS = '<svg class="studs" viewBox="0 0 120 90" preserveAspectRatio="xMid
 DATA.forEach(d => {
   d.cp = CAMP && CAMP.items[d.n] ? CAMP.items[d.n] : null;
   if (d.cp) { d.dmNow = d.cp.dmS; } else { d.dmNow = d.dm; }
+  d.fl = FL && FL.items[d.n] ? FL.items[d.n] : null;
+  if (d.fl) d.dmNow = d.fl.dmS;
   d.showRef = d.ref && d.ref > d.dm;
   d.saving = d.showRef ? d.ref - d.dm : 0;
   d.pct = d.showRef ? d.saving / d.ref : 0;
@@ -373,6 +391,7 @@ const BUDGETS = [
   {k:"b5",l:"Rp6 jt+",f:d=>d.dmNow>=6000000},
 ];
 const SPECIAL = [
+  {k:"flash",l:"",f:d=>!!d.fl,hidden:true},
   {k:"camp",l:"",f:d=>!!d.cp,hidden:true},
   {k:"rs",l:"✓ Ready stock",f:d=>d.rs===1,hot:true},
   {k:"soon",l:"⏳ Segera retired",f:d=>d.st==="Retiring soon",hot:true},
@@ -382,7 +401,7 @@ const SPECIAL = [
 const themeCounts = {}; DATA.forEach(d=>themeCounts[d.theme]=(themeCounts[d.theme]||0)+1);
 const THEMES = Object.keys(themeCounts).sort((a,b)=>themeCounts[b]-themeCounts[a]);
 
-const state = {q:"", budget:"all", theme:null, special:CAMP?"camp":null, sort:"rec", shown:48, gift:false};
+const state = {q:"", budget:"all", theme:null, special:FL?"flash":CAMP?"camp":null, sort:"rec", shown:48, gift:false};
 const BUNDLES = CAMP && CAMP.bundles ? CAMP.bundles : [];
 const byNo = {}; DATA.forEach(d=>byNo[d.n]=d);
 const $ = id => document.getElementById(id);
@@ -410,7 +429,7 @@ function applyTheme(t){ state.theme=t; state.shown=48; document.title = t ? t+" 
 function pickTheme(t){
   applyTheme(t);
   try { history.pushState(null, "", themeUrl(t)); } catch(_){}
-  if (t && (state.special==="camp" || state.special==="ex" || state.special==="pre")) { go("semua", false); return; }
+  if (t && (state.special==="flash" || state.special==="camp" || state.special==="ex" || state.special==="pre")) { go("semua", false); return; }
   drawChips(); render();
 }
 function shareTheme(){
@@ -429,9 +448,9 @@ function filtered(){
   let list=DATA.filter(d=>(!state.gift||(d.cp&&d.cp.gift)) && (!q||q.split(/\s+/).every(w=>d.hay.includes(w))) && bf(d) && sf(d) && (!state.theme||d.theme===state.theme));
   const s=state.sort;
   const by = {
-    rec:(a,b)=>((!!b.cp)-(!!a.cp))||(b.cp&&a.cp?cpPct(b)-cpPct(a):0)||(b.rs-a.rs)||(PHOTOS.has(b.n)-PHOTOS.has(a.n))||(b.pct-a.pct)||(a.dm-b.dm),
+    rec:(a,b)=>((!!b.fl)-(!!a.fl))||(b.fl&&a.fl?b.fl.dmN-a.fl.dmN:0)||((!!b.cp)-(!!a.cp))||(b.cp&&a.cp?cpPct(b)-cpPct(a):0)||(b.rs-a.rs)||(PHOTOS.has(b.n)-PHOTOS.has(a.n))||(b.pct-a.pct)||(a.dm-b.dm),
     low:(a,b)=>a.dmNow-b.dmNow, high:(a,b)=>b.dmNow-a.dmNow,
-    save:(a,b)=>(b.cp?b.cp.dmN-b.cp.dmS:b.saving)-(a.cp?a.cp.dmN-a.cp.dmS:a.saving), num:(a,b)=>a.n.localeCompare(b.n,undefined,{numeric:true})
+    save:(a,b)=>(b.fl?b.fl.dmN-b.fl.dmS:b.cp?b.cp.dmN-b.cp.dmS:b.saving)-(a.fl?a.fl.dmN-a.fl.dmS:a.cp?a.cp.dmN-a.cp.dmS:a.saving), num:(a,b)=>a.n.localeCompare(b.n,undefined,{numeric:true})
   }[s];
   if (s==="rec" && state.special==="pre") return list.sort((a,b)=>a.po.localeCompare(b.po)||b.dm-a.dm);
   return list.sort(by);
@@ -439,7 +458,9 @@ function filtered(){
 
 function card(d){
   const cp = d.cp;
-  const tag = cp && cp.gift ? `<span class="tag gift">${esc(CAMP.name)} · 🎁 Gratis set</span>`
+  const fl = d.fl, flp = fl ? Math.round((1-fl.dmS/fl.dmN)*100) : 0;
+  const tag = fl ? `<span class="tag flash">⚡ FLASH SALE −${flp}%</span>`
+            : cp && cp.gift ? `<span class="tag gift">${esc(CAMP.name)} · 🎁 Gratis set</span>`
             : cp ? `<span class="tag promo">${esc(CAMP.name)} −${esc(cp.disc)}</span>`
             : d.ex ? '<span class="tag ex">💎 Retired &amp; Eksklusif</span>'
             : d.st==="Retiring soon" ? '<span class="tag ret">Segera retired</span>'
@@ -447,7 +468,9 @@ function card(d){
             : d.po ? `<span class="tag pre">Pre-order · ${BLN[+d.po.slice(5,7)-1].slice(0,3)} ${d.po.slice(0,4)}</span>` : '';
   let price;
   const gd = cp && cp.gift ? byNo[cp.giftNo] : null;
-  if (cp && cp.gift) {
+  if (fl) {
+    price = `<div><span class="lbl">Harga normal</span> <span class="old">${rp(fl.dmN)}</span></div><div class="lbl flash">⚡ Harga Flash Sale</div><div class="now">${rp(fl.dmS)}</div><span class="save">Hemat ${rp(fl.dmN-fl.dmS)}</span><div><span class="fcdbox">⏱ Berakhir dalam <b class="fcd">--:--:--</b></span></div>`;
+  } else if (cp && cp.gift) {
     price = `<div class="lbl promo">Promo ${esc(CAMP.name)}</div><div class="now">${rp(cp.dmN)}</div><div class="giftnote">🎁 + GRATIS ${esc(cp.gift)}${gd?`<small>No. set ${gd.n} · senilai ${rp(gd.dm)}</small>`:''}</div>`;
   } else if (cp) {
     price = `<div><span class="lbl">Harga normal</span> <span class="old">${rp(cp.dmN)}</span></div><div class="lbl promo">Harga Promo ${esc(CAMP.name)}</div><div class="now">${rp(cp.dmS)}</div><span class="save">Hemat ${rp(cp.dmN-cp.dmS)}</span>`;
@@ -458,7 +481,9 @@ function card(d){
   }
   const bl = BUNDLES.filter(b=>b.main===d.n);
   if (bl.length) price += bl.map(b=>`<a class="paketlink" href="#paket" data-paket>🎁 Ada Paket Bonus: + ${esc(b.giftName)} GRATIS, ${rp(b.dm)} →</a>`).join("");
-  const msg = cp && cp.gift
+  const msg = fl
+    ? `Halo KlikBrik! Saya mau order FLASH SALE:\n${d.n} ${d.name}\nHarga flash sale: ${rp(fl.dmS)} (normal ${rp(fl.dmN)})\n${avail(d)}\nApakah masih bisa?`
+    : cp && cp.gift
     ? `Halo KlikBrik! Saya mau order PROMO ${CAMP.name} (Gratis Set):\n${d.n} ${d.name}\nHarga: ${rp(cp.dmN)} + GRATIS ${cp.gift}\n${avail(d)}\nApakah masih bisa?`
     : cp
     ? `Halo KlikBrik! Saya mau order PROMO ${CAMP.name}:\n${d.n} ${d.name}\nHarga promo: ${rp(cp.dmS)} (normal ${rp(cp.dmN)})\n${avail(d)}\nApakah masih bisa?`
@@ -474,7 +499,7 @@ function card(d){
       <div class="safe-box">
         ${mp('Shopee', SHOPEE, shpN, shpS, d.su && SHP_ITEM(d.su))}
         ${mp('Tokopedia', TOKO, tokN, tokS, d.tu && TOK_ITEM(d.tu))}
-        <small>Klik untuk langsung membuka halaman set ini di toko kami.${cp&&cp.mkt==="none"?' Promo hanya berlaku untuk order Direct.':''}${cp&&cp.gift?' Bonus gratis juga berlaku di Shopee / Tokopedia.':''}</small>
+        <small>Klik untuk langsung membuka halaman set ini di toko kami.${fl?' Harga Flash Sale hanya berlaku untuk order Direct (WA/DM).':''}${cp&&cp.mkt==="none"?' Promo hanya berlaku untuk order Direct.':''}${cp&&cp.gift?' Bonus gratis juga berlaku di Shopee / Tokopedia.':''}</small>
       </div>`;
   } else {
     safe = `<div class="dmnote">Set ini khusus order Direct${cp?' (promo berlaku via WA)':''}.</div>`;
@@ -554,7 +579,7 @@ $("grid").addEventListener("click", e=>{
   const c=e.target.closest("[data-copy]");
   if(c){ const n=c.dataset.copy; try{ navigator.clipboard.writeText(n).then(()=>toast("Nomor set "+n+" disalin. Tempel di kolom cari toko kami."),()=>{}); }catch(_){} }
 });
-let qT; $("q").addEventListener("input", e=>{ clearTimeout(qT); qT=setTimeout(()=>{state.q=e.target.value;state.shown=48; if (state.q.trim() && (state.special==="camp" || state.special==="ex" || state.special==="soon" || state.special==="pre")) go("semua", true); else render();},120); });
+let qT; $("q").addEventListener("input", e=>{ clearTimeout(qT); qT=setTimeout(()=>{state.q=e.target.value;state.shown=48; if (state.q.trim() && (state.special==="flash" || state.special==="camp" || state.special==="ex" || state.special==="soon" || state.special==="pre")) go("semua", true); else render();},120); });
 $("sort").addEventListener("change", e=>{state.sort=e.target.value;render();});
 $("more").addEventListener("click", ()=>{state.shown+=48;render();});
 $("fab").href = waLink("Halo KlikBrik! Saya mau tanya soal set LEGO.");
@@ -566,12 +591,13 @@ if (CAMP) {
   const endTxt = CAMP.start===CAMP.end ? "hari ini saja, sampai 23.59 WIB" : "sampai " + new Date(CAMP.end+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long"}) + " 23.59 WIB";
   pb.innerHTML = `${/santa|natal|xmas|christmas/i.test(CAMP.name)?'🎅':'🔥'} PROMO ${esc(CAMP.name)}: diskon s.d ${maxd}% untuk ${n} set${ng?` + ${ng} set dapat GRATIS set`:''}${BUNDLES.length?` + ${BUNDLES.length} Paket Bonus`:''}<small>${endTxt} · bayar selama promo = harga terkunci</small>`;
 }
-const VIEWS = ["promo","bundling","semua","preorder","segera-retired","eksklusif"];
+const VIEWS = ["flash","promo","bundling","semua","preorder","segera-retired","eksklusif"];
 const PON = DATA.filter(d=>d.po).length;
 const POMONTHS = [...new Set(DATA.filter(d=>d.po).map(d=>d.po.slice(0,7)))].sort();
 const EXN = DATA.filter(d=>d.ex).length, SOON = DATA.filter(d=>d.st==="Retiring soon").length;
 function vhead(v){
   const el=$("vhead");
+  if (v==="flash") { el.style.background="linear-gradient(120deg,#12061f,#3b0a8f 60%,#ffb800 150%)"; el.innerHTML=`<h2>⚡ Flash Sale · berakhir dalam <span class="fcd">--:--:--</span></h2><p>${Object.keys(FL.items).length} set pilihan dengan harga flash, ${esc(FL.endTxt)}. Harga flash khusus order Direct via WhatsApp / DM, terkunci begitu kamu bayar sebelum 22.00 WIB.</p>`; el.hidden=false; return; }
   if (v==="eksklusif") { el.style.background="linear-gradient(120deg,#0f1526,#2d2350 60%,#8a6d1f 140%)"; el.innerHTML=`<h2>💎 Koleksi Retired &amp; Eksklusif</h2><p>Set langka yang sudah tidak diproduksi LEGO atau sulit dicari, stok sangat terbatas di KlikBrik!. Kondisi baru &amp; segel. Tanya ketersediaan lewat WhatsApp.</p>`; el.hidden=false; }
   else if (v==="preorder") { el.style.background="linear-gradient(120deg,#1c1f24,#3a2a12 65%,#ff6000 150%)"; el.innerHTML=`<h2>📦 Pre-order set baru</h2><p>${PON} set LEGO yang belum rilis. Pesan sekarang dengan harga PO, harga terkunci begitu kamu bayar, dan set dikirim begitu rilis. Tanggal rilis tertulis di setiap set.</p>`; el.hidden=false; }
   else if (v==="segera-retired") { el.style.background="linear-gradient(120deg,#3b1212,#8f1d1d 60%,#ff6000 150%)"; el.innerHTML=`<h2>⏳ Segera retired</h2><p>${SOON} set ini akan segera berhenti diproduksi LEGO. Setelah retired, harganya biasanya naik dan stok makin sulit dicari. Amankan sekarang.</p>`; el.hidden=false; }
@@ -580,12 +606,13 @@ function vhead(v){
 function go(v, push, scroll){
   if (!VIEWS.includes(v) || ((v==="promo"||v==="bundling") && !CAMP)) v="semua";
   if (v==="preorder" && !PON) v="semua";
-  state.special = (v==="promo"||v==="bundling") ? "camp" : v==="eksklusif" ? "ex" : v==="segera-retired" ? "soon" : v==="preorder" ? "pre" : null;
+  if (v==="flash" && !FL) v="semua";
+  state.special = v==="flash" ? "flash" : (v==="promo"||v==="bundling") ? "camp" : v==="eksklusif" ? "ex" : v==="segera-retired" ? "soon" : v==="preorder" ? "pre" : null;
   if (state.special!=="camp") state.gift=false;
   if (state.special) { if (state.theme) applyTheme(null); state.q=""; $("q").value=""; }
   state.shown=48;
-  const tab = state.special==="camp" ? "tab-promo" : state.special==="ex" ? "tab-ex" : state.special==="pre" ? "tab-pre" : "tab-all";
-  ["tab-promo","tab-all","tab-pre","tab-ex"].forEach(id=>$(id).setAttribute("aria-selected", id===tab?"true":"false"));
+  const tab = state.special==="flash" ? "tab-flash" : state.special==="camp" ? "tab-promo" : state.special==="ex" ? "tab-ex" : state.special==="pre" ? "tab-pre" : "tab-all";
+  ["tab-flash","tab-promo","tab-all","tab-pre","tab-ex"].forEach(id=>$(id).setAttribute("aria-selected", id===tab?"true":"false"));
   if (push) { try { history.replaceState(null, "", location.pathname + (state.theme?location.search:"") + "#" + v); } catch(_){} }
   vhead(v); drawChips(); render();
   if (scroll) requestAnimationFrame(()=>{ const t = v==="bundling" ? $("paket") : document.querySelector(".controls"); if (t && !t.hidden) t.scrollIntoView({behavior:"smooth"}); });
@@ -595,6 +622,18 @@ $("tabs").hidden = false;
 if (CAMP) { $("tab-promo").textContent = "🔥 " + CAMP.name + " (" + DATA.filter(d=>d.cp).length + ")"; $("tab-promo").onclick = () => go("promo", true); }
 else $("tab-promo").hidden = true;
 $("tab-all").onclick = () => go("semua", true);
+if (FL) { $("tab-flash").hidden = false; $("tab-flash").textContent = "⚡ Flash Sale (" + DATA.filter(d=>d.fl).length + ")"; $("tab-flash").onclick = () => go("flash", true); }
+if (FL) {
+  const fn = DATA.filter(d=>d.fl), fmax = Math.max(...fn.map(d=>Math.round((1-d.fl.dmS/d.fl.dmN)*100)));
+  const fb = $("flashbar"); fb.hidden = false;
+  fb.innerHTML = `⚡ FLASH SALE ${fn.length} set, diskon s.d ${fmax}% · berakhir dalam <span class="fcd">--:--:--</span><small>${esc(FL.endTxt)} · harga flash khusus order Direct (WA/DM) · klik untuk lihat</small>`;
+  fb.onclick = () => go("flash", true, true);
+}
+// countdown for every .fcd on the page; when it ends the page reloads and the flash sale disappears
+function flTick(){ if (!FL) return; const s = Math.max(0, Math.floor((FL_END-Date.now())/1000)); if (!s) { location.reload(); return; }
+  const t = String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  document.querySelectorAll(".fcd").forEach(e=>e.textContent=t); }
+if (FL) setInterval(flTick, 1000);
 $("tab-pre").textContent = "📦 Pre-order (" + PON + ")"; $("tab-pre").onclick = () => go("preorder", true);
 if (!PON) $("tab-pre").hidden = true;
 $("tab-ex").textContent = "💎 Retired & Eksklusif"; $("tab-ex").onclick = () => go("eksklusif", true);
@@ -607,7 +646,12 @@ if (CAMP) {
 // --- hero slider
 function simg(n){ return `<img loading="lazy" data-n="${n}" ${PFB} src="${pimg(n)}" alt="">`; }
 function slides(){
-  const S=[], until = CAMP ? new Date(CAMP.end+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long"}) : "";
+  const S=[]; const until = CAMP ? new Date(CAMP.end+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long"}) : "";
+  if (FL) {
+    const fn = DATA.filter(d=>d.fl), fmax = Math.max(...fn.map(d=>Math.round((1-d.fl.dmS/d.fl.dmN)*100)));
+    const ft = fn.sort((a,b)=>b.fl.dmN-a.fl.dmN).slice(0,3).map(d=>d.n);
+    S.push(`<a class="slide s-flash" href="#flash"><div><span class="kick">⚡ Flash Sale · ${esc(FL.endTxt)}</span><h3>${fn.length} set, diskon s.d <em>${fmax}%</em><br>berakhir dalam <span class="fcd">--:--:--</span></h3><p>Death Star, Minas Tirith, Rivendell dan set besar lainnya. Harga flash khusus order Direct via WhatsApp.</p><span class="cta">Lihat Flash Sale →</span></div><div class="imgs"><span class="badge">−${fmax}%</span>${ft.map(simg).join("")}</div></a>`);
+  }
   if (CAMP) {
     const disc = DATA.filter(d=>d.cp&&!d.cp.gift);
     const maxd = Math.max(...disc.map(d=>Math.round((1-d.cp.dmS/d.cp.dmN)*100)));
@@ -685,7 +729,8 @@ if (TESTI.reviews && TESTI.reviews.length) {
 window.addEventListener("hashchange", () => go(location.hash.slice(1), false, true));
 {
   const h = location.hash.slice(1);
-  go(VIEWS.includes(h) ? h : (CAMP && !state.theme ? "promo" : "semua"), false, h==="bundling");
+  go(VIEWS.includes(h) ? h : (FL && !state.theme ? "flash" : CAMP && !state.theme ? "promo" : "semua"), false, h==="bundling");
+  if (FL) flTick();
 }
 if (state.theme) requestAnimationFrame(()=>document.querySelector(".controls").scrollIntoView());
 </script>

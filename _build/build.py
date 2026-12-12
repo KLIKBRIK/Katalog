@@ -176,7 +176,10 @@ for c in camps:
                 print(f"NOTE {c['name']} {sn}: {k} {it[k]} >= site {nk} {o[nk]} -> marketplace sale price dropped"); it[k] = None
 photos = sorted(f[:-4] for f in os.listdir(os.path.join(R, 'img')) if f.endswith('.jpg'))
 t = open(os.path.join(B, 'template.html')).read()
-html = (t.replace('__PHOTOS__', json.dumps(photos))
+# Flash sale with an exact end time (Prima, 12 Dec 2026): _build/flash.json, the page hides it after "end".
+_fp = os.path.join(B, 'flash.json'); FLASH = json.load(open(_fp)) if os.path.exists(_fp) else None
+html = (t.replace('__FLASH__', json.dumps(FLASH, ensure_ascii=False, separators=(',', ':')))
+         .replace('__PHOTOS__', json.dumps(photos))
          .replace('__DATA__', json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
          .replace('__CAMP__', json.dumps(camps, separators=(',', ':')))
          .replace('__SHIP__', json.dumps(SHIP, ensure_ascii=False))

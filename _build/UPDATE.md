@@ -92,3 +92,10 @@ for a set in both, the lower DM sale price wins). Prices from the team sheet 'Kl
   python3 _build/campaign_simple.py "12.12" <sale_1212_tab.json>      (sets under 5% discount are left out)
 build.py drops a campaign Shopee/Tokopedia sale price that is not below the set's published marketplace price (NOTE line).
 Santa Sale shows again from 14 Dec (rebuild that day so the set pages switch back too).
+
+Flash Sale (Prima, 12 Dec 2026): `_build/flash.json` = {"end": "2026-12-12T22:00:00+07:00", "endTxt", "items": {set: {dmN, dmS}}}.
+While now < end the catalogue shows a "⚡ Flash Sale" tab (#flash, default view), a top bar + first hero slide with a live
+countdown, flash cards (flash price wins over any campaign price; marketplace buttons keep their own prices) and the set
+pages get a flash box + WA text (set_pages.add_flash). At "end" the page reloads and everything flash disappears by itself.
+For a new flash sale: edit flash.json, then `python3 -c "import sys;sys.path.insert(0,'_build');import set_pages;set_pages.add_flash('.')"`
+and rebuild index.html (or patch FLASH in it). Flash prices are DM/WA only.

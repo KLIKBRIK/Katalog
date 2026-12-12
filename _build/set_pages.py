@@ -313,4 +313,37 @@ def build(root, out, camps, photos, updated):
         os.makedirs(os.path.join(base, d['n']))
         with open(os.path.join(base, d['n'], 'index.html'), 'w') as f:
             f.write(page(d, sets, camp, photos, mp, specs, updated))
+    add_flash(root)
     return len(sets), sum(1 for d in sets if specs.get(d['n'], {}).get('pieces'))
+
+
+# Flash sale (Prima, 12 Dec 2026): _build/flash.json {"end": ISO time with +07:00, "items": {set: {dmN, dmS}}}.
+# Each flash set's page gets a small script: until "end" it shows the flash price + countdown and points the WA button
+# at the flash price; after "end" it does nothing (the normal / campaign price shows again). Safe to run more than once.
+FLASH_MARK = '<!--flash-->'
+def add_flash(root):
+    fp = os.path.join(root, '_build', 'flash.json')
+    if not os.path.exists(fp):
+        return 0
+    fl = json.load(open(fp)); n = 0
+    for sn, it in fl['items'].items():
+        f = os.path.join(root, 'set', sn, 'index.html')
+        if not os.path.exists(f):
+            continue
+        h = open(f).read()
+        if FLASH_MARK in h:
+            h = h[:h.index(FLASH_MARK)] + h[h.index('<!--/flash-->') + len('<!--/flash-->'):]
+        cfg = json.dumps({'end': fl['end'], 'n': sn, 'dmN': it['dmN'], 'dmS': it['dmS'], 'txt': fl.get('endTxt', '')})
+        js = (FLASH_MARK + '<style>.flbox{background:linear-gradient(120deg,#12061f,#3b0a8f 65%,#ffb800 160%);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}'
+              '.flbox .k{font-weight:800;color:#ffd60a;font-size:13px;letter-spacing:.3px}.flbox s{opacity:.75}.flbox .p{font-size:30px;font-weight:800;margin:2px 0}'
+              '.flbox .c{display:inline-block;background:#ffd60a;color:#1a0b2e;border-radius:8px;padding:3px 9px;font-weight:800;font-variant-numeric:tabular-nums}.flbox small{display:block;opacity:.85;margin-top:6px}</style>'
+              '<script>(function(){var F=' + cfg + ',E=Date.parse(F.end);if(Date.now()>=E)return;'
+              'var rp=function(v){return "Rp"+v.toLocaleString("id-ID")};var b=document.querySelector(".pricebox");if(!b)return;'
+              'var x=document.createElement("div");x.className="flbox";x.innerHTML=\'<div class="k">⚡ FLASH SALE −\'+Math.round((1-F.dmS/F.dmN)*100)+\'%</div><div>Harga normal <s>\'+rp(F.dmN)+\'</s></div><div class="p">\'+rp(F.dmS)+\'</div><span class="c">⏱ Berakhir dalam <b class="fcd">--:--:--</b></span><small>\'+F.txt+\' · khusus order Direct via WhatsApp / DM</small>\';'
+              'b.parentNode.insertBefore(x,b);var nm=(document.querySelector("h1")||{}).textContent||"";'
+              'document.querySelectorAll("a.btn.wa").forEach(function(a){a.href="https://wa.me/628126032772?text="+encodeURIComponent("Halo KlikBrik! Saya mau order FLASH SALE:\\n"+F.n+" "+nm+"\\nHarga flash sale: "+rp(F.dmS)+" (normal "+rp(F.dmN)+")\\nApakah masih bisa?")});'
+              'function t(){var s=Math.max(0,Math.floor((E-Date.now())/1e3));if(!s){location.reload();return}var z=function(v){return String(v).padStart(2,"0")};'
+              'document.querySelectorAll(".fcd").forEach(function(e){e.textContent=z(Math.floor(s/3600))+":"+z(Math.floor(s%3600/60))+":"+z(s%60)})}t();setInterval(t,1e3)})();</script><!--/flash-->')
+        h = h.replace('<script data-goatcounter', js + '\n<script data-goatcounter', 1)
+        open(f, 'w').write(h); n += 1
+    return n
