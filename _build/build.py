@@ -83,7 +83,7 @@ if os.path.exists(_ov):
     for sn, it in json.load(open(_ov)).get('price', {}).items():
         for o in out:
             if o['n'] == sn and not o.get('x'):
-                for f in ('dm', 'shp', 'tok'):
+                for f in ('dm', 'shp', 'tok', 'ref'):
                     if f in it: o[f] = it[f]
 # Retired & Eksklusif page (Prima, 27 Nov 2026): flag the sets listed in catalogue_overrides.json "exclusive" (both modes);
 # entries with their own "dm" are added to the site even when the sheet leaves them out (e.g. 76417 Gringotts).
