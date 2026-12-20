@@ -2,10 +2,11 @@
  "_note": "Testimoni (Prima, 1 Dec 2026): real buyer photos (img/testi/), shown on the homepage ('Sudah pindah rumah') and on the set pages of the sets in 'sets'. Only real buyers, photos Prima posted with their OK. Add a new one: put a 720x900 JPG in img/testi/ and add an entry (newest first). 'reviews' = Prima's Google reviews copied word for word (first name + initial). 'google' link stays empty until the Google Business Profile is verified (1 Dec 2026: verification not successful, reviews not public yet) - then put the share link back.",
  "items": [
   {
-   "img": "batwing",
-   "title": "1989 Batwing: \"Mantap sekali… aman bgt\" 🦇",
+   "img": "batwing-home-alone",
+   "title": "1989 Batwing + Home Alone: \"My kids (and me 😊) like them so much\"",
    "sets": [
-    "76161"
+    "76161",
+    "21330"
    ]
   },
   {
@@ -29,13 +30,6 @@
    "title": "Hogwarts Castle: The Great Hall – repeat order! Koleksi Hogwarts-nya nambah 🧡",
    "sets": [
     "76435"
-   ]
-  },
-  {
-   "img": "home-alone",
-   "title": "Home Alone – kado Natal datang lebih awal! 🎄",
-   "sets": [
-    "21330"
    ]
   },
   {
@@ -93,8 +87,16 @@
  "google_link_when_verified": "https://share.google/MYuDJLGzk8ExhV4K7",
  "google": "",
  "rating": "5,0",
- "count": 6,
+ "count": 7,
  "reviews": [
+  {
+   "name": "Pakasa D.",
+   "text": "Thank you for the sets. My kids (and me😊) like them so much. They’re all well wrapped when handed over, kondisinya bagus, lengkap, dan paling penting adalah sellernya sangat helpful. Cant wait to know if there are more rare and BNIB lego sets, with reasonable price for sure 😊😊😊",
+   "sets": [
+    "76161",
+    "21330"
+   ]
+  },
   {
    "name": "Widiyanto W.",
    "text": "👍Koleksi lengkap dan original\n👍👍harga sangat bersaing\n👍👍👍pengiriman dan packing aman\n👍👍👍👍bonus dan care pada konsumen",
