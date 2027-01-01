@@ -6,7 +6,7 @@ published on the last weekly (Sunday) update; only today's campaign promo is add
 prints the price changes vs the published site (PRICE CHANGES / CHG lines) so the marketplaces can be updated once a week.
 <campaign_guide.json> = values of 'Campaign Guide'!A6:J700, <1111_sale_list.json> = values of '11.11 Sale List'!A5:L600.
 Only campaigns running today (Jakarta time) are put in the page.
-<catalogue_values.json> = Google Sheets values result for range Catalogue!A5:N1000 (column N = Eksklusif flag)
+<catalogue_values.json> = Google Sheets values result for range Catalogue!A5:N1200 (column N = Eksklusif flag)
 of KlikBrik_Workbook (1tOwj3ar0kDT-qIenjcNpvpceLjm7aQiBOuVLZ01hXdE), as {"values":[[...],...]}.
 Only public columns are used: set no, name, theme, where to sell, Shopee, Tokopedia,
 IG/DM price, official store price (shown as "Harga Pasaran"), status, put in catalogue, Stok KlikBrik (col M).
@@ -19,6 +19,9 @@ ap = argparse.ArgumentParser(); ap.add_argument('catalogue'); ap.add_argument('-
 A = ap.parse_args()
 src = json.load(open(A.catalogue))
 if isinstance(src, list): src = json.loads(src[0]['text']) if 'text' in src[0] else {'values': src}
+# The catalogue passed row 1000 on 1 Jan 2027: a read that stops at row 1000 would silently drop the last sets from the site.
+if len(src['values']) >= 995 and str(src.get('range', '')).endswith('1000'):
+    sys.exit("ABORT: the catalogue was read only to row 1000 - read Catalogue!A5:N1200 and run again, site NOT changed")
 BULAN = "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split()
 d = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=7)).date()  # Jakarta
 updated = A.date or f"{d.day} {BULAN[d.month-1]} {d.year}"

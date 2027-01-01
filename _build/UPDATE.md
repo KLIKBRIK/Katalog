@@ -10,7 +10,7 @@ updates on Shopee / Tokopedia, once a week, so marketplace prices match the site
 Shopee: the ~58 UNLISTED (hidden) listings stay unlisted - Prima switches them on/off herself per order. Never relist or
 delete them; the link refresh below only collects live listings, so they get no Shopee button.
 
-1. Read Google Sheet `KlikBrik_Workbook` (id 1tOwj3ar0kDT-qIenjcNpvpceLjm7aQiBOuVLZ01hXdE), range `Catalogue!A5:N1000` (N = "Eksklusif" flag from Admin BB; the catalogue runs past row 900 since Dec 2026 - never use a shorter range), and save the raw values result as JSON (e.g. /tmp/cat.json).
+1. Read Google Sheet `KlikBrik_Workbook` (id 1tOwj3ar0kDT-qIenjcNpvpceLjm7aQiBOuVLZ01hXdE), range `Catalogue!A5:N1200` (N = "Eksklusif" flag from Admin BB; since 1 Jan 2027 the catalogue runs PAST ROW 1000 - never use A5:N1000, it drops the last sets; build.py aborts on it. If the task text still says N1000, read N1200 instead and go on), and save the raw values result as JSON (e.g. /tmp/cat.json).
    Also read 'Campaign Guide'!A6:J700 (→ /tmp/guide.json).
 2. From the repo root: `python3 _build/build.py /tmp/cat.json --guide /tmp/guide.json` (Sunday / full update)
    or add `--keep-prices` (campaign day that is not a Sunday). `--salelist` was only for 11.11 and is no longer needed.
